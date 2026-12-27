@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8"/>
+    <title id="head-title">rapport_interface.html</title>
+      <style type="text/css">body {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  /* do not increase min-width as some may use split screens */
+  min-width: 800px;
+  color: #999;
+}
+
+h1 {
+  font-size: 24px;
+  color: black;
+}
+
+h2 {
+  font-size: 16px;
+  color: black;
+}
+
+p {
+  color: black;
+}
+
+a {
+  color: #999;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+/******************************
+ * SUMMARY INFORMATION
+ ******************************/
+#environment td {
+  padding: 5px;
+  border: 1px solid #e6e6e6;
+  vertical-align: top;
+}
+#environment tr:nth-child(odd) {
+  background-color: #f6f6f6;
+}
+#environment ul {
+  margin: 0;
+  padding: 0 20px;
+}
+
+/******************************
+ * TEST RESULT COLORS
+ ******************************/
+span.passed,
+.passed .col-result {
+  color: green;
+}
+
+span.skipped,
+span.xfailed,
+span.rerun,
+.skipped .col-result,
+.xfailed .col-result,
+.rerun .col-result {
+  color: orange;
+}
+
+span.error,
+span.failed,
+span.xpassed,
+.error .col-result,
+.failed .col-result,
+.xpassed .col-result {
+  color: red;
+}
+
+.col-links__extra {
+  margin-right: 3px;
+}
+
+/******************************
+ * RESULTS TABLE
+ *
+ * 1. Table Layout
+ * 2. Extra
+ * 3. Sorting items
+ *
+ ******************************/
+/*------------------
+ * 1. Table Layout
+ *------------------*/
+#results-table {
+  border: 1px solid #e6e6e6;
+  color: #999;
+  font-size: 12px;
+  width: 100%;
+}
+#results-table th,
+#results-table td {
+  padding: 5px;
+  border: 1px solid #e6e6e6;
+  text-align: left;
+}
+#results-table th {
+  font-weight: bold;
+}
+
+/*------------------
+ * 2. Extra
+ *------------------*/
+.logwrapper {
+  max-height: 230px;
+  overflow-y: scroll;
+  background-color: #e6e6e6;
+}
+.logwrapper.expanded {
+  max-height: none;
+}
+.logwrapper.expanded .logexpander:after {
+  content: "collapse [-]";
+}
+.logwrapper .logexpander {
+  z-index: 1;
+  position: sticky;
+  top: 10px;
+  width: max-content;
+  border: 1px solid;
+  border-radius: 3px;
+  padding: 5px 7px;
+  margin: 10px 0 10px calc(100% - 80px);
+  cursor: pointer;
+  background-color: #e6e6e6;
+}
+.logwrapper .logexpander:after {
+  content: "expand [+]";
+}
+.logwrapper .logexpander:hover {
+  color: #000;
+  border-color: #000;
+}
+.logwrapper .log {
+  min-height: 40px;
+  position: relative;
+  top: -50px;
+  height: calc(100% + 50px);
+  border: 1px solid #e6e6e6;
+  color: black;
+  display: block;
+  font-family: "Courier New", Courier, monospace;
+  padding: 5px;
+  padding-right: 80px;
+  white-space: pre-wrap;
+}
+
+div.media {
+  border: 1px solid #e6e6e6;
+  float: right;
+  height: 240px;
+  margin: 0 5px;
+  overflow: hidden;
+  width: 320px;
+}
+
+.media-container {
+  display: grid;
+  grid-template-columns: 25px auto 25px;
+  align-items: center;
+  flex: 1 1;
+  overflow: hidden;
+  height: 200px;
+}
+
+.media-container--fullscreen {
+  grid-template-columns: 0px auto 0px;
+}
+
+.media-container__nav--right,
+.media-container__nav--left {
+  text-align: center;
+  cursor: pointer;
+}
+
+.media-container__viewport {
+  cursor: pointer;
+  text-align: center;
+  height: inherit;
+}
+.media-container__viewport img,
+.media-container__viewport video {
+  object-fit: cover;
+  width: 100%;
+  max-height: 100%;
+}
+
+.media__name,
+.media__counter {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  flex: 0 0 25px;
+  align-items: center;
+}
+
+.collapsible td:not(.col-links) {
+  cursor: pointer;
+}
+.collapsible td:not(.col-links):hover::after {
+  color: #bbb;
+  font-style: italic;
+  cursor: pointer;
+}
+
+.col-result {
+  width: 130px;
+}
+.col-result:hover::after {
+  content: " (hide details)";
+}
+
+.col-result.collapsed:hover::after {
+  content: " (show details)";
+}
+
+#environment-header h2:hover::after {
+  content: " (hide details)";
+  color: #bbb;
+  font-style: italic;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+#environment-header.collapsed h2:hover::after {
+  content: " (show details)";
+  color: #bbb;
+  font-style: italic;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+/*------------------
+ * 3. Sorting items
+ *------------------*/
+.sortable {
+  cursor: pointer;
+}
+.sortable.desc:after {
+  content: " ";
+  position: relative;
+  left: 5px;
+  bottom: -12.5px;
+  border: 10px solid #4caf50;
+  border-bottom: 0;
+  border-left-color: transparent;
+  border-right-color: transparent;
+}
+.sortable.asc:after {
+  content: " ";
+  position: relative;
+  left: 5px;
+  bottom: 12.5px;
+  border: 10px solid #4caf50;
+  border-top: 0;
+  border-left-color: transparent;
+  border-right-color: transparent;
+}
+
+.hidden, .summary__reload__button.hidden {
+  display: none;
+}
+
+.summary__data {
+  flex: 0 0 550px;
+}
+.summary__reload {
+  flex: 1 1;
+  display: flex;
+  justify-content: center;
+}
+.summary__reload__button {
+  flex: 0 0 300px;
+  display: flex;
+  color: white;
+  font-weight: bold;
+  background-color: #4caf50;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.summary__reload__button:hover {
+  background-color: #46a049;
+}
+.summary__spacer {
+  flex: 0 0 550px;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+}
+
+.filters,
+.collapse {
+  display: flex;
+  align-items: center;
+}
+.filters button,
+.collapse button {
+  color: #999;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.filters button:hover,
+.collapse button:hover {
+  color: #ccc;
+}
+
+.filter__label {
+  margin-right: 10px;
+}
+
+      </style>
+    
+  </head>
+  <body>
+    <h1 id="title">rapport_interface.html</h1>
+    <p>Report generated on 20-Dec-2026 at 21:02:26 by <a href="https://pypi.python.org/pypi/pytest-html">pytest-html</a>
+        v4.2.0</p>
+    <div id="environment-header">
+      <h2>Environment</h2>
+    </div>
+    <table id="environment"></table>
+    <!-- TEMPLATES -->
+      <template id="template_environment_row">
+      <tr>
+        <td></td>
+        <td></td>
+      </tr>
+    </template>
+    <template id="template_results-table__body--empty">
+      <tbody class="results-table-row">
+        <tr id="not-found-message">
+          <td colspan="4">No results found. Check the filters.</td>
+        </tr>
+      </tbody>
+    </template>
+    <template id="template_results-table__tbody">
+      <tbody class="results-table-row">
+        <tr class="collapsible">
+        </tr>
+        <tr class="extras-row">
+          <td class="extra" colspan="4">
+            <div class="extraHTML"></div>
+            <div class="media">
+              <div class="media-container">
+                  <div class="media-container__nav--left">&lt;</div>
+                  <div class="media-container__viewport">
+                    <img src="" />
+                    <video controls>
+                      <source src="" type="video/mp4">
+                    </video>
+                  </div>
+                  <div class="media-container__nav--right">&gt;</div>
+                </div>
+                <div class="media__name"></div>
+                <div class="media__counter"></div>
+            </div>
+            <div class="logwrapper">
+              <div class="logexpander"></div>
+              <div class="log"></div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </template>
+    <!-- END TEMPLATES -->
+    <div class="summary">
+      <div class="summary__data">
+        <h2>Summary</h2>
+        <div class="additional-summary prefix">
+        </div>
+        <p class="run-count">21 tests took 00:02:35.</p>
+        <p class="filter">(Un)check the boxes to filter the results.</p>
+        <div class="summary__reload">
+          <div class="summary__reload__button hidden" onclick="location.reload()">
+            <div>There are still tests running. <br />Reload this page to get the latest results!</div>
+          </div>
+        </div>
+        <div class="summary__spacer"></div>
+        <div class="controls">
+          <div class="filters">
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="failed" disabled>
+            <span class="failed">0 Failed,</span>
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="passed" >
+            <span class="passed">21 Passed,</span>
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="skipped" disabled>
+            <span class="skipped">0 Skipped,</span>
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="xfailed" disabled>
+            <span class="xfailed">0 Expected failures,</span>
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="xpassed" disabled>
+            <span class="xpassed">0 Unexpected passes,</span>
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="error" disabled>
+            <span class="error">0 Errors,</span>
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="rerun" disabled>
+            <span class="rerun">0 Reruns</span>
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="retried" disabled>
+            <span class="retried">0 Retried,</span>
+          </div>
+          <div class="collapse">
+            <button id="show_all_details">Show all details</button>&nbsp;/&nbsp;<button id="hide_all_details">Hide all details</button>
+          </div>
+        </div>
+      </div>
+      <div class="additional-summary summary">
+      </div>
+      <div class="additional-summary postfix">
+      </div>
+    </div>
+    <table id="results-table">
+      <thead id="results-table-head">
+        <tr>
+          <th class="sortable" data-column-type="result">Result</th>
+          <th class="sortable" data-column-type="testId">Test</th>
+          <th class="sortable" data-column-type="duration">Duration</th>
+          <th>Links</th>
+        </tr>
+      </thead>
+    </table>
+  <footer>
+    <div id="data-container" data-jsonblob="{&#34;environment&#34;: {&#34;Python&#34;: &#34;3.13.7&#34;, &#34;Platform&#34;: &#34;Windows-11-10.0.26300-SP0&#34;, &#34;Packages&#34;: {&#34;pytest&#34;: &#34;9.1.1&#34;, &#34;pluggy&#34;: &#34;1.6.0&#34;}, &#34;Plugins&#34;: {&#34;html&#34;: &#34;4.2.0&#34;, &#34;metadata&#34;: &#34;3.1.1&#34;, &#34;xdist&#34;: &#34;3.8.0&#34;}, &#34;JAVA_HOME&#34;: &#34;C:\\Program Files\\Java\\jdk-21&#34;}, &#34;tests&#34;: {&#34;tests/test_001_login_page.py::Test_001_LoginPage::test_elements_de_la_page_de_connexion&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_001_login_page.py::Test_001_LoginPage::test_elements_de_la_page_de_connexion&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_001_login_page.py::Test_001_LoginPage::test_elements_de_la_page_de_connexion&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;------------------------------ Captured log call -------------------------------\nINFO     selenium_tests:scenario.py:14 ****** Sc\u00e9nario : TC-UI-01 - \u00e9l\u00e9ments de la page de connexion ******\nINFO     selenium_tests:scenario.py:26   \u00e9tape 1 : Ouvrir /login et v\u00e9rifier le titre - 0.641 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 2 : V\u00e9rifier la pr\u00e9sence des champs e-mail, mot de passe et du bouton - 0.052 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 3 : V\u00e9rifier que les champs sont obligatoires (attribut required) - 0.024 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 4 : V\u00e9rifier la pr\u00e9sence du lien vers l&amp;#x27;inscription - 0.012 s\nINFO     selenium_tests:scenario.py:30   Dur\u00e9e des actions : 0.729 s | dur\u00e9e totale du sc\u00e9nario : 0.730 s\nINFO     selenium_tests:scenario.py:32 ****** TEST PASSED : page de connexion conforme ******\n\n&#34;}], &#34;tests/test_001_login_page.py::Test_001_LoginPage::test_lien_inscription_ouvre_le_formulaire_adherent&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_001_login_page.py::Test_001_LoginPage::test_lien_inscription_ouvre_le_formulaire_adherent&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_001_login_page.py::Test_001_LoginPage::test_lien_inscription_ouvre_le_formulaire_adherent&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;------------------------------ Captured log call -------------------------------\nINFO     selenium_tests:scenario.py:14 ****** Sc\u00e9nario : TC-UI-01b - le lien d&amp;#x27;inscription ouvre /register ******\nINFO     selenium_tests:scenario.py:26   \u00e9tape 1 : Ouvrir /login puis cliquer sur \u00ab Cr\u00e9er un compte adh\u00e9rent \u00bb - 0.874 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 2 : V\u00e9rifier la page d&amp;#x27;inscription et ses champs - 0.094 s\nINFO     selenium_tests:scenario.py:30   Dur\u00e9e des actions : 0.967 s | dur\u00e9e totale du sc\u00e9nario : 0.968 s\nINFO     selenium_tests:scenario.py:32 ****** TEST PASSED : formulaire d&amp;#x27;inscription affich\u00e9 ******\n\n&#34;}], &#34;tests/test_001_login_page.py::Test_001_LoginPage::test_email_invalide_bloque_par_html5&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_001_login_page.py::Test_001_LoginPage::test_email_invalide_bloque_par_html5&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_001_login_page.py::Test_001_LoginPage::test_email_invalide_bloque_par_html5&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;------------------------------ Captured log call -------------------------------\nINFO     selenium_tests:scenario.py:14 ****** Sc\u00e9nario : TC-UI-01c - e-mail mal form\u00e9 bloqu\u00e9 par HTML5 ******\nINFO     selenium_tests:scenario.py:26   \u00e9tape 1 : Ouvrir /login et saisir un e-mail sans arobase - 0.730 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 2 : Cliquer sur \u00ab Se connecter \u00bb : le navigateur doit bloquer l&amp;#x27;envoi - 0.070 s\nINFO     selenium_tests:scenario.py:30   Dur\u00e9e des actions : 0.799 s | dur\u00e9e totale du sc\u00e9nario : 0.800 s\nINFO     selenium_tests:scenario.py:32 ****** TEST PASSED : validation HTML5 de l&amp;#x27;e-mail ******\n\n&#34;}], &#34;tests/test_002_login.py::Test_002_Login::test_connexion_admin_vers_tableau_de_bord&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_002_login.py::Test_002_Login::test_connexion_admin_vers_tableau_de_bord&#34;, &#34;duration&#34;: &#34;00:00:20&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_002_login.py::Test_002_Login::test_connexion_admin_vers_tableau_de_bord&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:20&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;------------------------------ Captured log call -------------------------------\nINFO     selenium_tests:scenario.py:14 ****** Sc\u00e9nario : TC-UI-02 - connexion valide de l&amp;#x27;administrateur ******\nINFO     selenium_tests:scenario.py:26   \u00e9tape 1 : Ouvrir /login et saisir les identifiants administrateur - 0.653 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 2 : Cliquer sur \u00ab Se connecter \u00bb et attendre le tableau de bord - 0.865 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 3 : V\u00e9rifier le titre, le message d&amp;#x27;accueil et le badge de r\u00f4le - 0.076 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 4 : V\u00e9rifier que le menu admin est visible et que les statistiques s&amp;#x27;affichent - 15.302 s\nINFO     selenium_tests:scenario.py:30   Dur\u00e9e des actions : 16.897 s | dur\u00e9e totale du sc\u00e9nario : 16.897 s\nINFO     selenium_tests:scenario.py:32 ****** TEST PASSED : connexion admin et tableau de bord ******\n\n&#34;}], &#34;tests/test_003_logout.py::Test_003_Logout::test_deconnexion_efface_la_session&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_003_logout.py::Test_003_Logout::test_deconnexion_efface_la_session&#34;, &#34;duration&#34;: &#34;00:00:07&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_003_logout.py::Test_003_Logout::test_deconnexion_efface_la_session&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:07&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;------------------------------ Captured log call -------------------------------\nINFO     selenium_tests:scenario.py:14 ****** Sc\u00e9nario : TC-UI-03 - d\u00e9connexion via la modale de confirmation ******\nINFO     selenium_tests:conftest.py:140 Connexion demand\u00e9e pour admin@fitclub.test\nINFO     selenium_tests:scenario.py:26   \u00e9tape 1 : Se connecter avec le compte administrateur - 1.635 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 2 : Ouvrir le menu utilisateur puis la modale de d\u00e9connexion - 1.176 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 3 : Confirmer la d\u00e9connexion et attendre le retour sur l&amp;#x27;accueil - 0.510 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 4 : V\u00e9rifier que la session est bien effac\u00e9e (acc\u00e8s prot\u00e9g\u00e9 renvoy\u00e9 vers /login) - 0.469 s\nINFO     selenium_tests:scenario.py:30   Dur\u00e9e des actions : 3.790 s | dur\u00e9e totale du sc\u00e9nario : 3.791 s\nINFO     selenium_tests:scenario.py:32 ****** TEST PASSED : d\u00e9connexion et session effac\u00e9e ******\n\n&#34;}], &#34;tests/test_004_login_invalide.py::Test_004_LoginInvalide::test_mauvais_mot_de_passe&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_004_login_invalide.py::Test_004_LoginInvalide::test_mauvais_mot_de_passe&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_004_login_invalide.py::Test_004_LoginInvalide::test_mauvais_mot_de_passe&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;------------------------------ Captured log call -------------------------------\nINFO     selenium_tests:scenario.py:14 ****** Sc\u00e9nario : TC-UI-04 - connexion refus\u00e9e (mauvais mot de passe) ******\nINFO     selenium_tests:scenario.py:26   \u00e9tape 1 : Saisir un e-mail valide et un mot de passe incorrect, puis envoyer - 0.824 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 2 : Attendre le message d&amp;#x27;erreur sous le champ e-mail - 0.650 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 3 : V\u00e9rifier le message et la conservation de l&amp;#x27;e-mail saisi - 0.026 s\nINFO     selenium_tests:scenario.py:30   Dur\u00e9e des actions : 1.501 s | dur\u00e9e totale du sc\u00e9nario : 1.501 s\nINFO     selenium_tests:scenario.py:32 ****** TEST PASSED : mauvais mot de passe refus\u00e9 ******\n\n&#34;}], &#34;tests/test_004_login_invalide.py::Test_004_LoginInvalide::test_email_inconnu&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_004_login_invalide.py::Test_004_LoginInvalide::test_email_inconnu&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_004_login_invalide.py::Test_004_LoginInvalide::test_email_inconnu&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;------------------------------ Captured log call -------------------------------\nINFO     selenium_tests:scenario.py:14 ****** Sc\u00e9nario : TC-UI-04b - connexion refus\u00e9e (e-mail inconnu) ******\nINFO     selenium_tests:scenario.py:26   \u00e9tape 1 : Saisir un e-mail inconnu et un mot de passe quelconque - 0.821 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 2 : V\u00e9rifier le message g\u00e9n\u00e9rique et le maintien sur /login - 0.706 s\nINFO     selenium_tests:scenario.py:30   Dur\u00e9e des actions : 1.527 s | dur\u00e9e totale du sc\u00e9nario : 1.527 s\nINFO     selenium_tests:scenario.py:32 ****** TEST PASSED : e-mail inconnu refus\u00e9 ******\n\n&#34;}], &#34;tests/test_005_validation_html5.py::Test_005_ValidationHtml5::test_champs_vides_bloques&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_005_validation_html5.py::Test_005_ValidationHtml5::test_champs_vides_bloques&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_005_validation_html5.py::Test_005_ValidationHtml5::test_champs_vides_bloques&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;------------------------------ Captured log call -------------------------------\nINFO     selenium_tests:scenario.py:14 ****** Sc\u00e9nario : TC-UI-05 - champs vides bloqu\u00e9s par la validation HTML5 ******\nINFO     selenium_tests:scenario.py:26   \u00e9tape 1 : Ouvrir /login et laisser les champs vides - 0.658 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 2 : Cliquer sur \u00ab Se connecter \u00bb sans remplir le formulaire - 0.064 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 3 : V\u00e9rifier qu&amp;#x27;aucune requ\u00eate serveur n&amp;#x27;a affich\u00e9 d&amp;#x27;erreur - 0.012 s\nINFO     selenium_tests:scenario.py:30   Dur\u00e9e des actions : 0.735 s | dur\u00e9e totale du sc\u00e9nario : 0.735 s\nINFO     selenium_tests:scenario.py:32 ****** TEST PASSED : envoi vide bloqu\u00e9 par HTML5 ******\n\n&#34;}], &#34;tests/test_006_login_ddt.py::Test_006_LoginDDT::test_connexion_pilotee_par_excel&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_006_login_ddt.py::Test_006_LoginDDT::test_connexion_pilotee_par_excel&#34;, &#34;duration&#34;: &#34;00:00:20&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_006_login_ddt.py::Test_006_LoginDDT::test_connexion_pilotee_par_excel&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:20&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;------------------------------ Captured log call -------------------------------\nINFO     selenium_tests:scenario.py:14 ****** Sc\u00e9nario : TC-UI-06 - connexion pilot\u00e9e par LoginData.xlsx ******\nINFO     selenium_tests:scenario.py:26   \u00e9tape 1 : Ligne 2 : ouvrir une session vierge puis /login - 0.609 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 2 : Ligne 2 : saisir \u00ab admin@fitclub.test \u00bb et envoyer le formulaire - 0.178 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 3 : Ligne 2 : v\u00e9rifier l&amp;#x27;acc\u00e8s au profil \u00ab Espace administration \u00bb - 0.042 s\nINFO     selenium_tests:test_006_login_ddt.py:90     ligne 2 : admin@fitclub.test / attendu succes -&amp;gt; connect\u00e9=True =&amp;gt; Pass\nINFO     selenium_tests:scenario.py:26   \u00e9tape 4 : Ligne 3 : ouvrir une session vierge puis /login - 0.340 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 5 : Ligne 3 : saisir \u00ab coach@fitclub.test \u00bb et envoyer le formulaire - 0.138 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 6 : Ligne 3 : v\u00e9rifier l&amp;#x27;acc\u00e8s au profil \u00ab Espace coach \u00bb - 0.054 s\nINFO     selenium_tests:test_006_login_ddt.py:90     ligne 3 : coach@fitclub.test / attendu succes -&amp;gt; connect\u00e9=True =&amp;gt; Pass\nINFO     selenium_tests:scenario.py:26   \u00e9tape 7 : Ligne 4 : ouvrir une session vierge puis /login - 0.403 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 8 : Ligne 4 : saisir \u00ab membre@fitclub.test \u00bb et envoyer le formulaire - 0.169 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 9 : Ligne 4 : v\u00e9rifier l&amp;#x27;acc\u00e8s au profil \u00ab Espace adh\u00e9rent \u00bb - 0.044 s\nINFO     selenium_tests:test_006_login_ddt.py:90     ligne 4 : membre@fitclub.test / attendu succes -&amp;gt; connect\u00e9=True =&amp;gt; Pass\nINFO     selenium_tests:scenario.py:26   \u00e9tape 10 : Ligne 5 : ouvrir une session vierge puis /login - 0.297 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 11 : Ligne 5 : saisir \u00ab admin@fitclub.test \u00bb et envoyer le formulaire - 0.154 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 12 : Ligne 5 : v\u00e9rifier le refus et le message d&amp;#x27;erreur inline - 0.023 s\nINFO     selenium_tests:test_006_login_ddt.py:90     ligne 5 : admin@fitclub.test / attendu echec -&amp;gt; connect\u00e9=False =&amp;gt; Pass\nINFO     selenium_tests:scenario.py:26   \u00e9tape 13 : Ligne 6 : ouvrir une session vierge puis /login - 0.286 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 14 : Ligne 6 : saisir \u00ab inconnu@fitclub.test \u00bb et envoyer le formulaire - 0.768 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 15 : Ligne 6 : v\u00e9rifier le refus et le message d&amp;#x27;erreur inline - 0.021 s\nINFO     selenium_tests:test_006_login_ddt.py:90     ligne 6 : inconnu@fitclub.test / attendu echec -&amp;gt; connect\u00e9=False =&amp;gt; Pass\nINFO     selenium_tests:scenario.py:26   \u00e9tape 16 : V\u00e9rifier que chaque ligne Excel est marqu\u00e9e \u00ab Pass \u00bb - 0.000 s\nINFO     selenium_tests:scenario.py:30   Dur\u00e9e des actions : 3.529 s | dur\u00e9e totale du sc\u00e9nario : 16.313 s\nINFO     selenium_tests:scenario.py:32 ****** TEST PASSED : DDT connexion (toutes les lignes) ******\n\n&#34;}], &#34;tests/test_007_redirection.py::Test_007_Redirection::test_redirection_vers_login_puis_retour_sur_la_route_demandee&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_007_redirection.py::Test_007_Redirection::test_redirection_vers_login_puis_retour_sur_la_route_demandee&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_007_redirection.py::Test_007_Redirection::test_redirection_vers_login_puis_retour_sur_la_route_demandee&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;------------------------------ Captured log call -------------------------------\nINFO     selenium_tests:scenario.py:14 ****** Sc\u00e9nario : TC-UI-07 - route prot\u00e9g\u00e9e, connexion, retour sur la page demand\u00e9e ******\nINFO     selenium_tests:scenario.py:26   \u00e9tape 1 : Ouvrir /admin/specialties sans \u00eatre connect\u00e9 - 0.726 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 2 : Attendre la redirection vers /login et le formulaire de connexion - 0.026 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 3 : Saisir les identifiants administrateur et se connecter - 0.825 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 4 : V\u00e9rifier le retour automatique sur /admin/specialties - 0.070 s\nINFO     selenium_tests:scenario.py:30   Dur\u00e9e des actions : 1.646 s | dur\u00e9e totale du sc\u00e9nario : 1.647 s\nINFO     selenium_tests:scenario.py:32 ****** TEST PASSED : redirection puis retour sur la page demand\u00e9e ******\n\n&#34;}], &#34;tests/test_008_specialites_crud.py::Test_008_SpecialitesCRUD::test_cycle_creation_modification_suppression_specialite&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_008_specialites_crud.py::Test_008_SpecialitesCRUD::test_cycle_creation_modification_suppression_specialite&#34;, &#34;duration&#34;: &#34;00:00:09&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_008_specialites_crud.py::Test_008_SpecialitesCRUD::test_cycle_creation_modification_suppression_specialite&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:09&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;------------------------------ Captured log call -------------------------------\nINFO     selenium_tests:scenario.py:14 ****** Sc\u00e9nario : TC-UI-08 - CRUD d&amp;#x27;une sp\u00e9cialit\u00e9 via l&amp;#x27;interface ******\nINFO     selenium_tests:conftest.py:140 Connexion demand\u00e9e pour admin@fitclub.test\nINFO     selenium_tests:scenario.py:26   \u00e9tape 1 : Se connecter en administrateur puis ouvrir \u00ab Sp\u00e9cialit\u00e9s \u00bb depuis le menu - 2.273 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 2 : Cr\u00e9er la sp\u00e9cialit\u00e9 \u00ab QA-UI-Spec-26eb07 \u00bb et v\u00e9rifier le flash et la ligne - 1.547 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 3 : Modifier la sp\u00e9cialit\u00e9 en \u00ab QA-UI-Spec-Mod-26eb07 \u00bb et v\u00e9rifier la mise \u00e0 jour - 1.644 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 4 : Supprimer la sp\u00e9cialit\u00e9 (confirmation JavaScript) et v\u00e9rifier sa disparition - 0.754 s\nINFO     selenium_tests:scenario.py:30   Dur\u00e9e des actions : 6.218 s | dur\u00e9e totale du sc\u00e9nario : 6.218 s\nINFO     selenium_tests:scenario.py:32 ****** TEST PASSED : CRUD sp\u00e9cialit\u00e9 via l&amp;#x27;interface ******\n\n&#34;}], &#34;tests/test_009_specialites_limites.py::Test_009_SpecialitesLimites::test_limites_de_longueur_du_nom_de_specialite&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_009_specialites_limites.py::Test_009_SpecialitesLimites::test_limites_de_longueur_du_nom_de_specialite&#34;, &#34;duration&#34;: &#34;00:00:09&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_009_specialites_limites.py::Test_009_SpecialitesLimites::test_limites_de_longueur_du_nom_de_specialite&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:09&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;------------------------------ Captured log call -------------------------------\nINFO     selenium_tests:scenario.py:14 ****** Sc\u00e9nario : TC-UI-09 - valeurs limites du nom de sp\u00e9cialit\u00e9 ******\nINFO     selenium_tests:conftest.py:140 Connexion demand\u00e9e pour admin@fitclub.test\nINFO     selenium_tests:scenario.py:26   \u00e9tape 1 : Se connecter en administrateur et ouvrir le formulaire de cr\u00e9ation - 2.405 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 2 : Soumettre un nom fait uniquement d&amp;#x27;espaces : erreur serveur attendue - 0.630 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 3 : Soumettre un nom de 256 caract\u00e8res : erreur de longueur maximale - 0.909 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 4 : Soumettre un nom de 255 caract\u00e8res : cr\u00e9ation accept\u00e9e (limite haute) - 0.843 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 5 : Nettoyer : supprimer la sp\u00e9cialit\u00e9 cr\u00e9\u00e9e \u00e0 la limite - 0.713 s\nINFO     selenium_tests:scenario.py:30   Dur\u00e9e des actions : 5.501 s | dur\u00e9e totale du sc\u00e9nario : 5.502 s\nINFO     selenium_tests:scenario.py:32 ****** TEST PASSED : valeurs limites 0 / 255 / 256 caract\u00e8res ******\n\n&#34;}], &#34;tests/test_010_roles_adherent.py::Test_010_RolesAdherent::test_menu_et_pages_de_l_adherent&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_010_roles_adherent.py::Test_010_RolesAdherent::test_menu_et_pages_de_l_adherent&#34;, &#34;duration&#34;: &#34;00:00:06&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_010_roles_adherent.py::Test_010_RolesAdherent::test_menu_et_pages_de_l_adherent&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:06&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;------------------------------ Captured log call -------------------------------\nINFO     selenium_tests:scenario.py:14 ****** Sc\u00e9nario : TC-UI-10 - espace adh\u00e9rent : menu et pages autoris\u00e9es ******\nINFO     selenium_tests:conftest.py:140 Connexion demand\u00e9e pour membre@fitclub.test\nINFO     selenium_tests:scenario.py:26   \u00e9tape 1 : Se connecter avec le compte adh\u00e9rent de d\u00e9monstration - 1.585 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 2 : V\u00e9rifier le menu lat\u00e9ral : liens adh\u00e9rent pr\u00e9sents, liens admin absents - 0.081 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 3 : Ouvrir \u00ab Mon abonnement \u00bb : formules et bouton \u00ab Choisir \u00bb visibles - 0.395 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 4 : Ouvrir \u00ab Mon planning \u00bb : calendrier et r\u00e9servations personnelles - 0.355 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 5 : Ouvrir \u00ab R\u00e9server une s\u00e9ance \u00bb : tableau des cr\u00e9neaux \u00e0 venir - 0.327 s\nINFO     selenium_tests:scenario.py:30   Dur\u00e9e des actions : 2.742 s | dur\u00e9e totale du sc\u00e9nario : 2.743 s\nINFO     selenium_tests:scenario.py:32 ****** TEST PASSED : espace adh\u00e9rent conforme ******\n\n&#34;}], &#34;tests/test_010_roles_adherent.py::Test_010_RolesAdherent::test_adultere_d_url_refuse_avec_403[/admin/specialties]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_010_roles_adherent.py::Test_010_RolesAdherent::test_adultere_d_url_refuse_avec_403[/admin/specialties]&#34;, &#34;duration&#34;: &#34;00:00:06&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_010_roles_adherent.py::Test_010_RolesAdherent::test_adultere_d_url_refuse_avec_403[/admin/specialties]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:06&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;------------------------------ Captured log call -------------------------------\nINFO     selenium_tests:scenario.py:14 ****** Sc\u00e9nario : TC-UI-10b - adh\u00e9rent sur /admin/specialties : acc\u00e8s refus\u00e9 ******\nINFO     selenium_tests:conftest.py:140 Connexion demand\u00e9e pour membre@fitclub.test\nINFO     selenium_tests:scenario.py:26   \u00e9tape 1 : Se connecter en tant qu&amp;#x27;adh\u00e9rent - 2.070 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 2 : Ouvrir directement /admin/specialties - 0.455 s\nINFO     selenium_tests:scenario.py:30   Dur\u00e9e des actions : 2.525 s | dur\u00e9e totale du sc\u00e9nario : 2.526 s\nINFO     selenium_tests:scenario.py:32 ****** TEST PASSED : 403 sur /admin/specialties pour un adh\u00e9rent ******\n\n&#34;}], &#34;tests/test_010_roles_adherent.py::Test_010_RolesAdherent::test_adultere_d_url_refuse_avec_403[/admin/members]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_010_roles_adherent.py::Test_010_RolesAdherent::test_adultere_d_url_refuse_avec_403[/admin/members]&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_010_roles_adherent.py::Test_010_RolesAdherent::test_adultere_d_url_refuse_avec_403[/admin/members]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;------------------------------ Captured log call -------------------------------\nINFO     selenium_tests:scenario.py:14 ****** Sc\u00e9nario : TC-UI-10b - adh\u00e9rent sur /admin/members : acc\u00e8s refus\u00e9 ******\nINFO     selenium_tests:conftest.py:140 Connexion demand\u00e9e pour membre@fitclub.test\nINFO     selenium_tests:scenario.py:26   \u00e9tape 1 : Se connecter en tant qu&amp;#x27;adh\u00e9rent - 1.528 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 2 : Ouvrir directement /admin/members - 0.333 s\nINFO     selenium_tests:scenario.py:30   Dur\u00e9e des actions : 1.861 s | dur\u00e9e totale du sc\u00e9nario : 1.861 s\nINFO     selenium_tests:scenario.py:32 ****** TEST PASSED : 403 sur /admin/members pour un adh\u00e9rent ******\n\n&#34;}], &#34;tests/test_010_roles_adherent.py::Test_010_RolesAdherent::test_adultere_d_url_refuse_avec_403[/admin/sessions]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_010_roles_adherent.py::Test_010_RolesAdherent::test_adultere_d_url_refuse_avec_403[/admin/sessions]&#34;, &#34;duration&#34;: &#34;00:00:06&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_010_roles_adherent.py::Test_010_RolesAdherent::test_adultere_d_url_refuse_avec_403[/admin/sessions]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:06&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;------------------------------ Captured log call -------------------------------\nINFO     selenium_tests:scenario.py:14 ****** Sc\u00e9nario : TC-UI-10b - adh\u00e9rent sur /admin/sessions : acc\u00e8s refus\u00e9 ******\nINFO     selenium_tests:conftest.py:140 Connexion demand\u00e9e pour membre@fitclub.test\nINFO     selenium_tests:scenario.py:26   \u00e9tape 1 : Se connecter en tant qu&amp;#x27;adh\u00e9rent - 2.162 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 2 : Ouvrir directement /admin/sessions - 0.294 s\nINFO     selenium_tests:scenario.py:30   Dur\u00e9e des actions : 2.455 s | dur\u00e9e totale du sc\u00e9nario : 2.456 s\nINFO     selenium_tests:scenario.py:32 ****** TEST PASSED : 403 sur /admin/sessions pour un adh\u00e9rent ******\n\n&#34;}], &#34;tests/test_010_roles_adherent.py::Test_010_RolesAdherent::test_adultere_d_url_refuse_avec_403[/coach/planning]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_010_roles_adherent.py::Test_010_RolesAdherent::test_adultere_d_url_refuse_avec_403[/coach/planning]&#34;, &#34;duration&#34;: &#34;00:00:06&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_010_roles_adherent.py::Test_010_RolesAdherent::test_adultere_d_url_refuse_avec_403[/coach/planning]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:06&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;------------------------------ Captured log call -------------------------------\nINFO     selenium_tests:scenario.py:14 ****** Sc\u00e9nario : TC-UI-10b - adh\u00e9rent sur /coach/planning : acc\u00e8s refus\u00e9 ******\nINFO     selenium_tests:conftest.py:140 Connexion demand\u00e9e pour membre@fitclub.test\nINFO     selenium_tests:scenario.py:26   \u00e9tape 1 : Se connecter en tant qu&amp;#x27;adh\u00e9rent - 1.779 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 2 : Ouvrir directement /coach/planning - 0.401 s\nINFO     selenium_tests:scenario.py:30   Dur\u00e9e des actions : 2.180 s | dur\u00e9e totale du sc\u00e9nario : 2.181 s\nINFO     selenium_tests:scenario.py:32 ****** TEST PASSED : 403 sur /coach/planning pour un adh\u00e9rent ******\n\n&#34;}], &#34;tests/test_010_roles_adherent.py::Test_010_RolesAdherent::test_adultere_d_url_refuse_avec_403[/coach/seances]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_010_roles_adherent.py::Test_010_RolesAdherent::test_adultere_d_url_refuse_avec_403[/coach/seances]&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_010_roles_adherent.py::Test_010_RolesAdherent::test_adultere_d_url_refuse_avec_403[/coach/seances]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;------------------------------ Captured log call -------------------------------\nINFO     selenium_tests:scenario.py:14 ****** Sc\u00e9nario : TC-UI-10b - adh\u00e9rent sur /coach/seances : acc\u00e8s refus\u00e9 ******\nINFO     selenium_tests:conftest.py:140 Connexion demand\u00e9e pour membre@fitclub.test\nINFO     selenium_tests:scenario.py:26   \u00e9tape 1 : Se connecter en tant qu&amp;#x27;adh\u00e9rent - 1.633 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 2 : Ouvrir directement /coach/seances - 0.315 s\nINFO     selenium_tests:scenario.py:30   Dur\u00e9e des actions : 1.948 s | dur\u00e9e totale du sc\u00e9nario : 1.948 s\nINFO     selenium_tests:scenario.py:32 ****** TEST PASSED : 403 sur /coach/seances pour un adh\u00e9rent ******\n\n&#34;}], &#34;tests/test_011_espace_coach.py::Test_011_EspaceCoach::test_menu_et_planning_du_coach&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_011_espace_coach.py::Test_011_EspaceCoach::test_menu_et_planning_du_coach&#34;, &#34;duration&#34;: &#34;00:00:06&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_011_espace_coach.py::Test_011_EspaceCoach::test_menu_et_planning_du_coach&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:06&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;------------------------------ Captured log call -------------------------------\nINFO     selenium_tests:scenario.py:14 ****** Sc\u00e9nario : TC-UI-11 - espace coach : menu et planning ******\nINFO     selenium_tests:conftest.py:140 Connexion demand\u00e9e pour coach@fitclub.test\nINFO     selenium_tests:scenario.py:26   \u00e9tape 1 : Se connecter avec le compte coach de d\u00e9monstration - 1.655 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 2 : Ouvrir \u00ab Mon planning \u00bb : calendrier et r\u00e9servations du jour - 0.487 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 3 : Tenter d&amp;#x27;ouvrir une page d&amp;#x27;administration : acc\u00e8s refus\u00e9 (403) - 0.234 s\nINFO     selenium_tests:scenario.py:30   Dur\u00e9e des actions : 2.376 s | dur\u00e9e totale du sc\u00e9nario : 2.376 s\nINFO     selenium_tests:scenario.py:32 ****** TEST PASSED : espace coach conforme ******\n\n&#34;}], &#34;tests/test_011_espace_coach.py::Test_011_EspaceCoach::test_coach_cree_puis_supprime_une_seance&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_011_espace_coach.py::Test_011_EspaceCoach::test_coach_cree_puis_supprime_une_seance&#34;, &#34;duration&#34;: &#34;00:00:11&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_011_espace_coach.py::Test_011_EspaceCoach::test_coach_cree_puis_supprime_une_seance&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:11&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;------------------------------ Captured log call -------------------------------\nINFO     selenium_tests:scenario.py:14 ****** Sc\u00e9nario : TC-UI-11b - cr\u00e9ation et suppression d&amp;#x27;une s\u00e9ance par le coach ******\nINFO     selenium_tests:conftest.py:140 Connexion demand\u00e9e pour coach@fitclub.test\nINFO     selenium_tests:scenario.py:26   \u00e9tape 1 : Se connecter en coach puis ouvrir \u00ab Mes s\u00e9ances \u00bb - 5.427 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 2 : Cr\u00e9er la s\u00e9ance \u00ab QA-UI-Seance-452bdd \u00bb (capacit\u00e9 8, dur\u00e9e 45 minutes) - 1.195 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 3 : Revenir sur \u00ab Mes s\u00e9ances \u00bb et v\u00e9rifier la pr\u00e9sence de la s\u00e9ance - 0.335 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 4 : Supprimer la s\u00e9ance cr\u00e9\u00e9e (confirmation JavaScript) et v\u00e9rifier sa disparition - 0.613 s\nINFO     selenium_tests:scenario.py:30   Dur\u00e9e des actions : 7.569 s | dur\u00e9e totale du sc\u00e9nario : 7.570 s\nINFO     selenium_tests:scenario.py:32 ****** TEST PASSED : s\u00e9ance cr\u00e9\u00e9e puis supprim\u00e9e par le coach ******\n\n&#34;}], &#34;tests/test_012_reservations_adherent.py::Test_012_ReservationsAdherent::test_reserver_puis_annuler_un_creneau&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_012_reservations_adherent.py::Test_012_ReservationsAdherent::test_reserver_puis_annuler_un_creneau&#34;, &#34;duration&#34;: &#34;00:00:08&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_012_reservations_adherent.py::Test_012_ReservationsAdherent::test_reserver_puis_annuler_un_creneau&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:08&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;------------------------------ Captured log call -------------------------------\nINFO     selenium_tests:scenario.py:14 ****** Sc\u00e9nario : TC-UI-12 - r\u00e9server puis annuler une s\u00e9ance ******\nINFO     selenium_tests:conftest.py:140 Connexion demand\u00e9e pour membre@fitclub.test\nINFO     selenium_tests:scenario.py:26   \u00e9tape 1 : Se connecter en adh\u00e9rent et ouvrir \u00ab R\u00e9server une s\u00e9ance \u00bb - 2.286 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 2 : V\u00e9rifier la ligne du cr\u00e9neau QA (salle, horaire, bouton R\u00e9server) - 0.020 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 3 : Cliquer sur \u00ab R\u00e9server \u00bb et v\u00e9rifier le message de confirmation - 0.566 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 4 : V\u00e9rifier le badge \u00ab R\u00e9serv\u00e9 \u00bb et l&amp;#x27;apparition dans \u00ab Mes r\u00e9servations \u00bb - 0.060 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 5 : Cliquer sur \u00ab Annuler \u00bb et accepter la confirmation JavaScript - 0.575 s\nINFO     selenium_tests:scenario.py:26   \u00e9tape 6 : V\u00e9rifier que la place est lib\u00e9r\u00e9e (bouton R\u00e9server de retour) - 0.053 s\nINFO     selenium_tests:scenario.py:30   Dur\u00e9e des actions : 3.561 s | dur\u00e9e totale du sc\u00e9nario : 4.366 s\nINFO     selenium_tests:scenario.py:32 ****** TEST PASSED : r\u00e9servation puis annulation ******\n\n&#34;}]}, &#34;renderCollapsed&#34;: [&#34;passed&#34;], &#34;initialSort&#34;: &#34;result&#34;, &#34;title&#34;: &#34;rapport_interface.html&#34;}"></div>
+    <script>
+      (function(){function r(e,n,t){function o(i,f){if(!n[i]){if(!e[i]){var c="function"==typeof require&&require;if(!f&&c)return c(i,!0);if(u)return u(i,!0);var a=new Error("Cannot find module '"+i+"'");throw a.code="MODULE_NOT_FOUND",a}var p=n[i]={exports:{}};e[i][0].call(p.exports,function(r){var n=e[i][1][r];return o(n||r)},p,p.exports,r,e,n,t)}return n[i].exports}for(var u="function"==typeof require&&require,i=0;i<t.length;i++)o(t[i]);return o}return r})()({1:[function(require,module,exports){
+const { getCollapsedCategory, setCollapsedIds } = require('./storage.js')
+
+class DataManager {
+    setManager(data) {
+        const collapsedCategories = [...getCollapsedCategory(data.renderCollapsed)]
+        const collapsedIds = []
+        const tests = Object.values(data.tests).flat().map((test, index) => {
+            const collapsed = collapsedCategories.includes(test.result.toLowerCase())
+            const id = `test_${index}`
+            if (collapsed) {
+                collapsedIds.push(id)
+            }
+            return {
+                ...test,
+                id,
+                collapsed,
+            }
+        })
+        const dataBlob = { ...data, tests }
+        this.data = { ...dataBlob }
+        this.renderData = { ...dataBlob }
+        setCollapsedIds(collapsedIds)
+    }
+
+    get allData() {
+        return { ...this.data }
+    }
+
+    resetRender() {
+        this.renderData = { ...this.data }
+    }
+
+    setRender(data) {
+        this.renderData.tests = [...data]
+    }
+
+    toggleCollapsedItem(id) {
+        this.renderData.tests = this.renderData.tests.map((test) =>
+            test.id === id ? { ...test, collapsed: !test.collapsed } : test,
+        )
+    }
+
+    set allCollapsed(collapsed) {
+        this.renderData = { ...this.renderData, tests: [...this.renderData.tests.map((test) => (
+            { ...test, collapsed }
+        ))] }
+    }
+
+    get testSubset() {
+        return [...this.renderData.tests]
+    }
+
+    get environment() {
+        return this.renderData.environment
+    }
+
+    get initialSort() {
+        return this.data.initialSort
+    }
+}
+
+module.exports = {
+    manager: new DataManager(),
+}
+
+},{"./storage.js":8}],2:[function(require,module,exports){
+const mediaViewer = require('./mediaviewer.js')
+const templateEnvRow = document.getElementById('template_environment_row')
+const templateResult = document.getElementById('template_results-table__tbody')
+
+function htmlToElements(html) {
+    const temp = document.createElement('template')
+    temp.innerHTML = html
+    return temp.content.childNodes
+}
+
+const find = (selector, elem) => {
+    if (!elem) {
+        elem = document
+    }
+    return elem.querySelector(selector)
+}
+
+const findAll = (selector, elem) => {
+    if (!elem) {
+        elem = document
+    }
+    return [...elem.querySelectorAll(selector)]
+}
+
+const dom = {
+    getStaticRow: (key, value) => {
+        const envRow = templateEnvRow.content.cloneNode(true)
+        const isObj = typeof value === 'object' && value !== null
+        const values = isObj ? Object.keys(value).map((k) => `${k}: ${value[k]}`) : null
+
+        const valuesElement = htmlToElements(
+            values ? `<ul>${values.map((val) => `<li>${val}</li>`).join('')}<ul>` : `<div>${value}</div>`)[0]
+        const td = findAll('td', envRow)
+        td[0].textContent = key
+        td[1].appendChild(valuesElement)
+
+        return envRow
+    },
+    getResultTBody: ({ testId, id, log, extras, resultsTableRow, tableHtml, result, collapsed }) => {
+        const resultBody = templateResult.content.cloneNode(true)
+        resultBody.querySelector('tbody').classList.add(result.toLowerCase())
+        resultBody.querySelector('tbody').id = testId
+        resultBody.querySelector('.collapsible').dataset.id = id
+
+        resultsTableRow.forEach((html) => {
+            const t = document.createElement('template')
+            t.innerHTML = html
+            resultBody.querySelector('.collapsible').appendChild(t.content)
+        })
+
+        if (log) {
+            // Wrap lines starting with "E" with span.error to color those lines red
+            const wrappedLog = log.replace(/^E.*$/gm, (match) => `<span class="error">${match}</span>`)
+            resultBody.querySelector('.log').innerHTML = wrappedLog
+        } else {
+            resultBody.querySelector('.log').remove()
+        }
+
+        if (collapsed) {
+            resultBody.querySelector('.collapsible > .col-result')?.classList.add('collapsed')
+            resultBody.querySelector('.extras-row').classList.add('hidden')
+        } else {
+            resultBody.querySelector('.collapsible > .col-result')?.classList.remove('collapsed')
+        }
+
+        const media = []
+        extras?.forEach(({ name, format_type, content }) => {
+            if (['image', 'video'].includes(format_type)) {
+                media.push({ path: content, name, format_type })
+            }
+
+            if (format_type === 'html') {
+                resultBody.querySelector('.extraHTML').insertAdjacentHTML('beforeend', `<div>${content}</div>`)
+            }
+        })
+        mediaViewer.setup(resultBody, media)
+
+        // Add custom html from the pytest_html_results_table_html hook
+        tableHtml?.forEach((item) => {
+            resultBody.querySelector('td[class="extra"]').insertAdjacentHTML('beforeend', item)
+        })
+
+        return resultBody
+    },
+}
+
+module.exports = {
+    dom,
+    htmlToElements,
+    find,
+    findAll,
+}
+
+},{"./mediaviewer.js":6}],3:[function(require,module,exports){
+const { manager } = require('./datamanager.js')
+const { doSort } = require('./sort.js')
+const storageModule = require('./storage.js')
+
+const getFilteredSubSet = (filter) =>
+    manager.allData.tests.filter(({ result }) => filter.includes(result.toLowerCase()))
+
+const doInitFilter = () => {
+    const currentFilter = storageModule.getVisible()
+    const filteredSubset = getFilteredSubSet(currentFilter)
+    manager.setRender(filteredSubset)
+}
+
+const doFilter = (type, show) => {
+    if (show) {
+        storageModule.showCategory(type)
+    } else {
+        storageModule.hideCategory(type)
+    }
+
+    const currentFilter = storageModule.getVisible()
+    const filteredSubset = getFilteredSubSet(currentFilter)
+    manager.setRender(filteredSubset)
+
+    const sortColumn = storageModule.getSort()
+    doSort(sortColumn, true)
+}
+
+module.exports = {
+    doFilter,
+    doInitFilter,
+}
+
+},{"./datamanager.js":1,"./sort.js":7,"./storage.js":8}],4:[function(require,module,exports){
+const { redraw, bindEvents, renderStatic } = require('./main.js')
+const { doInitFilter } = require('./filter.js')
+const { doInitSort } = require('./sort.js')
+const { manager } = require('./datamanager.js')
+const data = JSON.parse(document.getElementById('data-container').dataset.jsonblob)
+
+function init() {
+    manager.setManager(data)
+    doInitFilter()
+    doInitSort()
+    renderStatic()
+    redraw()
+    bindEvents()
+}
+
+init()
+
+},{"./datamanager.js":1,"./filter.js":3,"./main.js":5,"./sort.js":7}],5:[function(require,module,exports){
+const { dom, find, findAll } = require('./dom.js')
+const { manager } = require('./datamanager.js')
+const { doSort } = require('./sort.js')
+const { doFilter } = require('./filter.js')
+const {
+    getVisible,
+    getCollapsedIds,
+    setCollapsedIds,
+    getSort,
+    getSortDirection,
+    possibleFilters,
+} = require('./storage.js')
+
+const removeChildren = (node) => {
+    while (node.firstChild) {
+        node.removeChild(node.firstChild)
+    }
+}
+
+const renderStatic = () => {
+    const renderEnvironmentTable = () => {
+        const environment = manager.environment
+        const rows = Object.keys(environment).map((key) => dom.getStaticRow(key, environment[key]))
+        const table = document.getElementById('environment')
+        removeChildren(table)
+        rows.forEach((row) => table.appendChild(row))
+    }
+    renderEnvironmentTable()
+}
+
+const addItemToggleListener = (elem) => {
+    elem.addEventListener('click', ({ target }) => {
+        const id = target.parentElement.dataset.id
+        manager.toggleCollapsedItem(id)
+
+        const collapsedIds = getCollapsedIds()
+        if (collapsedIds.includes(id)) {
+            const updated = collapsedIds.filter((item) => item !== id)
+            setCollapsedIds(updated)
+        } else {
+            collapsedIds.push(id)
+            setCollapsedIds(collapsedIds)
+        }
+        redraw()
+    })
+}
+
+const renderContent = (tests) => {
+    const sortAttr = getSort(manager.initialSort)
+    const sortAsc = JSON.parse(getSortDirection())
+    const rows = tests.map(dom.getResultTBody)
+    const table = document.getElementById('results-table')
+    const tableHeader = document.getElementById('results-table-head')
+
+    const newTable = document.createElement('table')
+    newTable.id = 'results-table'
+
+    // remove all sorting classes and set the relevant
+    findAll('.sortable', tableHeader).forEach((elem) => elem.classList.remove('asc', 'desc'))
+    tableHeader.querySelector(`.sortable[data-column-type="${sortAttr}"]`)?.classList.add(sortAsc ? 'desc' : 'asc')
+    newTable.appendChild(tableHeader)
+
+    if (!rows.length) {
+        const emptyTable = document.getElementById('template_results-table__body--empty').content.cloneNode(true)
+        newTable.appendChild(emptyTable)
+    } else {
+        rows.forEach((row) => {
+            if (!!row) {
+                findAll('.collapsible td:not(.col-links', row).forEach(addItemToggleListener)
+                find('.logexpander', row).addEventListener('click',
+                    (evt) => evt.target.parentNode.classList.toggle('expanded'),
+                )
+                newTable.appendChild(row)
+            }
+        })
+    }
+
+    table.replaceWith(newTable)
+}
+
+const renderDerived = () => {
+    const currentFilter = getVisible()
+    possibleFilters.forEach((result) => {
+        const input = document.querySelector(`input[data-test-result="${result}"]`)
+        input.checked = currentFilter.includes(result)
+    })
+}
+
+const bindEvents = () => {
+    const filterColumn = (evt) => {
+        const { target: element } = evt
+        const { testResult } = element.dataset
+
+        doFilter(testResult, element.checked)
+        const collapsedIds = getCollapsedIds()
+        const updated = manager.renderData.tests.map((test) => {
+            return {
+                ...test,
+                collapsed: collapsedIds.includes(test.id),
+            }
+        })
+        manager.setRender(updated)
+        redraw()
+    }
+
+    const header = document.getElementById('environment-header')
+    header.addEventListener('click', () => {
+        const table = document.getElementById('environment')
+        table.classList.toggle('hidden')
+        header.classList.toggle('collapsed')
+    })
+
+    findAll('input[name="filter_checkbox"]').forEach((elem) => {
+        elem.addEventListener('click', filterColumn)
+    })
+
+    findAll('.sortable').forEach((elem) => {
+        elem.addEventListener('click', (evt) => {
+            const { target: element } = evt
+            const { columnType } = element.dataset
+            doSort(columnType)
+            redraw()
+        })
+    })
+
+    document.getElementById('show_all_details').addEventListener('click', () => {
+        manager.allCollapsed = false
+        setCollapsedIds([])
+        redraw()
+    })
+    document.getElementById('hide_all_details').addEventListener('click', () => {
+        manager.allCollapsed = true
+        const allIds = manager.renderData.tests.map((test) => test.id)
+        setCollapsedIds(allIds)
+        redraw()
+    })
+}
+
+const redraw = () => {
+    const { testSubset } = manager
+
+    renderContent(testSubset)
+    renderDerived()
+}
+
+module.exports = {
+    redraw,
+    bindEvents,
+    renderStatic,
+}
+
+},{"./datamanager.js":1,"./dom.js":2,"./filter.js":3,"./sort.js":7,"./storage.js":8}],6:[function(require,module,exports){
+class MediaViewer {
+    constructor(assets) {
+        this.assets = assets
+        this.index = 0
+    }
+
+    nextActive() {
+        this.index = this.index === this.assets.length - 1 ? 0 : this.index + 1
+        return [this.activeFile, this.index]
+    }
+
+    prevActive() {
+        this.index = this.index === 0 ? this.assets.length - 1 : this.index -1
+        return [this.activeFile, this.index]
+    }
+
+    get currentIndex() {
+        return this.index
+    }
+
+    get activeFile() {
+        return this.assets[this.index]
+    }
+}
+
+
+const setup = (resultBody, assets) => {
+    if (!assets.length) {
+        resultBody.querySelector('.media').classList.add('hidden')
+        return
+    }
+
+    const mediaViewer = new MediaViewer(assets)
+    const container = resultBody.querySelector('.media-container')
+    const leftArrow = resultBody.querySelector('.media-container__nav--left')
+    const rightArrow = resultBody.querySelector('.media-container__nav--right')
+    const mediaName = resultBody.querySelector('.media__name')
+    const counter = resultBody.querySelector('.media__counter')
+    const imageEl = resultBody.querySelector('img')
+    const sourceEl = resultBody.querySelector('source')
+    const videoEl = resultBody.querySelector('video')
+
+    const setImg = (media, index) => {
+        if (media?.format_type === 'image') {
+            imageEl.src = media.path
+
+            imageEl.classList.remove('hidden')
+            videoEl.classList.add('hidden')
+        } else if (media?.format_type === 'video') {
+            sourceEl.src = media.path
+
+            videoEl.classList.remove('hidden')
+            imageEl.classList.add('hidden')
+        }
+
+        mediaName.innerText = media?.name
+        counter.innerText = `${index + 1} / ${assets.length}`
+    }
+    setImg(mediaViewer.activeFile, mediaViewer.currentIndex)
+
+    const moveLeft = () => {
+        const [media, index] = mediaViewer.prevActive()
+        setImg(media, index)
+    }
+    const doRight = () => {
+        const [media, index] = mediaViewer.nextActive()
+        setImg(media, index)
+    }
+    const openImg = () => {
+        window.open(mediaViewer.activeFile.path, '_blank')
+    }
+    if (assets.length === 1) {
+        container.classList.add('media-container--fullscreen')
+    } else {
+        leftArrow.addEventListener('click', moveLeft)
+        rightArrow.addEventListener('click', doRight)
+    }
+    imageEl.addEventListener('click', openImg)
+}
+
+module.exports = {
+    setup,
+}
+
+},{}],7:[function(require,module,exports){
+const { manager } = require('./datamanager.js')
+const storageModule = require('./storage.js')
+
+const genericSort = (list, key, ascending, customOrder) => {
+    let sorted
+    if (customOrder) {
+        sorted = list.sort((a, b) => {
+            const aValue = a.result.toLowerCase()
+            const bValue = b.result.toLowerCase()
+
+            const aIndex = customOrder.findIndex((item) => item.toLowerCase() === aValue)
+            const bIndex = customOrder.findIndex((item) => item.toLowerCase() === bValue)
+
+            // Compare the indices to determine the sort order
+            return aIndex - bIndex
+        })
+    } else {
+        sorted = list.sort((a, b) => a[key] === b[key] ? 0 : a[key] > b[key] ? 1 : -1)
+    }
+
+    if (ascending) {
+        sorted.reverse()
+    }
+    return sorted
+}
+
+const durationSort = (list, ascending) => {
+    const parseDuration = (duration) => {
+        if (duration.includes(':')) {
+            // If it's in the format "HH:mm:ss"
+            const [hours, minutes, seconds] = duration.split(':').map(Number)
+            return (hours * 3600 + minutes * 60 + seconds) * 1000
+        } else {
+            // If it's in the format "nnn ms"
+            return parseInt(duration)
+        }
+    }
+    const sorted = list.sort((a, b) => parseDuration(a['duration']) - parseDuration(b['duration']))
+    if (ascending) {
+        sorted.reverse()
+    }
+    return sorted
+}
+
+const doInitSort = () => {
+    const type = storageModule.getSort(manager.initialSort)
+    const ascending = storageModule.getSortDirection()
+    const list = manager.testSubset
+    const initialOrder = ['Error', 'Failed', 'Rerun', 'XFailed', 'XPassed', 'Skipped', 'Passed']
+
+    storageModule.setSort(type)
+    storageModule.setSortDirection(ascending)
+
+    if (type?.toLowerCase() === 'original') {
+        manager.setRender(list)
+    } else {
+        let sortedList
+        switch (type) {
+        case 'duration':
+            sortedList = durationSort(list, ascending)
+            break
+        case 'result':
+            sortedList = genericSort(list, type, ascending, initialOrder)
+            break
+        default:
+            sortedList = genericSort(list, type, ascending)
+            break
+        }
+        manager.setRender(sortedList)
+    }
+}
+
+const doSort = (type, skipDirection) => {
+    const newSortType = storageModule.getSort(manager.initialSort) !== type
+    const currentAsc = storageModule.getSortDirection()
+    let ascending
+    if (skipDirection) {
+        ascending = currentAsc
+    } else {
+        ascending = newSortType ? false : !currentAsc
+    }
+    storageModule.setSort(type)
+    storageModule.setSortDirection(ascending)
+
+    const list = manager.testSubset
+    const sortedList = type === 'duration' ? durationSort(list, ascending) : genericSort(list, type, ascending)
+    manager.setRender(sortedList)
+}
+
+module.exports = {
+    doInitSort,
+    doSort,
+}
+
+},{"./datamanager.js":1,"./storage.js":8}],8:[function(require,module,exports){
+const possibleFilters = [
+    'passed',
+    'skipped',
+    'failed',
+    'error',
+    'xfailed',
+    'xpassed',
+    'rerun',
+]
+
+const getVisible = () => {
+    const url = new URL(window.location.href)
+    const settings = new URLSearchParams(url.search).get('visible')
+    const lower = (item) => {
+        const lowerItem = item.toLowerCase()
+        if (possibleFilters.includes(lowerItem)) {
+            return lowerItem
+        }
+        return null
+    }
+    return settings === null ?
+        possibleFilters :
+        [...new Set(settings?.split(',').map(lower).filter((item) => item))]
+}
+
+const hideCategory = (categoryToHide) => {
+    const url = new URL(window.location.href)
+    const visibleParams = new URLSearchParams(url.search).get('visible')
+    const currentVisible = visibleParams ? visibleParams.split(',') : [...possibleFilters]
+    const settings = [...new Set(currentVisible)].filter((f) => f !== categoryToHide).join(',')
+
+    url.searchParams.set('visible', settings)
+    window.history.pushState({}, null, unescape(url.href))
+}
+
+const showCategory = (categoryToShow) => {
+    if (typeof window === 'undefined') {
+        return
+    }
+    const url = new URL(window.location.href)
+    const currentVisible = new URLSearchParams(url.search).get('visible')?.split(',').filter(Boolean) ||
+        [...possibleFilters]
+    const settings = [...new Set([categoryToShow, ...currentVisible])]
+    const noFilter = possibleFilters.length === settings.length || !settings.length
+
+    noFilter ? url.searchParams.delete('visible') : url.searchParams.set('visible', settings.join(','))
+    window.history.pushState({}, null, unescape(url.href))
+}
+
+const getSort = (initialSort) => {
+    const url = new URL(window.location.href)
+    let sort = new URLSearchParams(url.search).get('sort')
+    if (!sort) {
+        sort = initialSort || 'result'
+    }
+    return sort
+}
+
+const setSort = (type) => {
+    const url = new URL(window.location.href)
+    url.searchParams.set('sort', type)
+    window.history.pushState({}, null, unescape(url.href))
+}
+
+const getCollapsedCategory = (renderCollapsed) => {
+    let categories
+    if (typeof window !== 'undefined') {
+        const url = new URL(window.location.href)
+        const collapsedItems = new URLSearchParams(url.search).get('collapsed')
+        switch (true) {
+        case !renderCollapsed && collapsedItems === null:
+            categories = ['passed']
+            break
+        case collapsedItems?.length === 0 || /^["']{2}$/.test(collapsedItems):
+            categories = []
+            break
+        case /^all$/.test(collapsedItems) || collapsedItems === null && /^all$/.test(renderCollapsed):
+            categories = [...possibleFilters]
+            break
+        default:
+            categories = collapsedItems?.split(',').map((item) => item.toLowerCase()) || renderCollapsed
+            break
+        }
+    } else {
+        categories = []
+    }
+    return categories
+}
+
+const getSortDirection = () => JSON.parse(sessionStorage.getItem('sortAsc')) || false
+const setSortDirection = (ascending) => sessionStorage.setItem('sortAsc', ascending)
+
+const getCollapsedIds = () => JSON.parse(sessionStorage.getItem('collapsedIds')) || []
+const setCollapsedIds = (list) => sessionStorage.setItem('collapsedIds', JSON.stringify(list))
+
+module.exports = {
+    getVisible,
+    hideCategory,
+    showCategory,
+    getCollapsedIds,
+    setCollapsedIds,
+    getSort,
+    setSort,
+    getSortDirection,
+    setSortDirection,
+    getCollapsedCategory,
+    possibleFilters,
+}
+
+},{}]},{},[4]);
+    </script>
+  </footer>
+  </body>
+</html>

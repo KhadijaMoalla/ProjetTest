@@ -1,0 +1,132 @@
+Access Control (FitClubTests\Feature\AccessControl)
+ [x] Invite redirige vers login with data set "dashboard"
+ [x] Invite redirige vers login with data set "admin spécialités"
+ [x] Invite redirige vers login with data set "admin adhérents"
+ [x] Invite redirige vers login with data set "admin coachs"
+ [x] Invite redirige vers login with data set "admin séances"
+ [x] Invite redirige vers login with data set "admin plannings"
+ [x] Invite redirige vers login with data set "admin réservations"
+ [x] Invite redirige vers login with data set "admin paiements"
+ [x] Invite redirige vers login with data set "coach séances"
+ [x] Invite redirige vers login with data set "coach planning"
+ [x] Invite redirige vers login with data set "adhérent planning"
+ [x] Invite redirige vers login with data set "adhérent abonnements"
+ [x] Invite redirige vers login with data set "adhérent planning perso"
+ [x] Invite redirige vers login with data set "adhérent paiements"
+ [x] Member interdit sur admin with data set #0
+ [x] Member interdit sur admin with data set #1
+ [x] Member interdit sur admin with data set #2
+ [x] Member interdit sur admin with data set #3
+ [x] Member interdit sur admin with data set #4
+ [x] Member interdit sur admin with data set #5
+ [x] Member interdit sur admin with data set #6
+ [x] Member interdit sur admin with data set #7
+ [x] Member interdit sur admin with data set #8
+ [x] Member interdit sur admin with data set #9
+ [x] Coach interdit sur admin with data set #0
+ [x] Coach interdit sur admin with data set #1
+ [x] Coach interdit sur admin with data set #2
+ [x] Coach interdit sur admin with data set #3
+ [x] Coach interdit sur admin with data set #4
+ [x] Coach interdit sur admin with data set #5
+ [x] Coach interdit sur admin with data set #6
+ [x] Coach interdit sur admin with data set #7
+ [x] Coach interdit sur admin with data set #8
+ [x] Coach interdit sur admin with data set #9
+ [x] Admin autorise sur admin with data set #0
+ [x] Admin autorise sur admin with data set #1
+ [x] Admin autorise sur admin with data set #2
+ [x] Admin autorise sur admin with data set #3
+ [x] Admin autorise sur admin with data set #4
+ [x] Admin autorise sur admin with data set #5
+ [x] Admin autorise sur admin with data set #6
+ [x] Admin autorise sur admin with data set #7
+ [x] Admin autorise sur admin with data set #8
+ [x] Admin autorise sur admin with data set #9
+ [x] Member interdit sur espace coach
+ [x] Coach interdit sur espace member
+ [x] Admin interdit sur espaces coach et member
+ [x] Coach autorise sur espace coach
+ [x] Member autorise sur espace member
+ [x] Profil accessible a tous les roles
+
+Auth (FitClubTests\Feature\Auth)
+ [x] Page d accueil accessible
+ [x] Page de connexion accessible
+ [x] Register valide cree un member et connecte
+ [x] Register refuse un email deja utilise
+ [x] Register longueur minimale du mot de passe
+ [x] Register exige la confirmation du mot de passe
+ [x] Register refuse un email invalide
+ [x] Login valide redirige vers le tableau de bord
+ [x] Login mauvais mot de passe refuse
+ [x] Login email inconnu refuse avec le meme message
+ [x] Login email invalide refuse
+ [x] Invite redirige vers login
+ [x] Logout deconnecte et redirige vers accueil
+
+Coach Management (FitClubTests\Feature\CoachManagement)
+ [x] Creation coach genere les identifiants et envoie le mail
+ [x] Creation coach avec identifiant et mot de passe explicites
+ [x] Creation coach refuse email deja utilise
+ [x] Creation coach validation des champs
+ [x] Valeurs limites experience
+ [x] Admin modifie un coach
+ [x] Renvoyer identifiants regenere le mot de passe et envoie un mail
+ [x] Admin supprime un coach
+
+Member Subscription Payment (FitClubTests\Feature\MemberSubscriptionPayment)
+ [x] Member souscrit a un abonnement
+ [x] Member voit les formules et ses abonnements
+ [x] Member paie son abonnement et obtient une facture
+ [x] Paiement refuse une methode inconnue
+ [x] Paiement refuse un montant negatif
+ [x] Member ne peut pas voir la facture d un autre
+ [x] Admin cree une formule et une souscription
+ [x] Formule refuse un prix negatif et une duree nulle
+
+Reservation Flow (FitClubTests\Feature\ReservationFlow)
+ [x] Le planning affiche les creneaux a venir
+ [x] Member reserve une seance a venir
+ [x] Double reservation est refusee sans doublon
+ [x] Seance complete refuse les reservations suivantes
+ [x] Annulation libere une place
+ [x] Reservation d une seance passee refusee
+ [x] Member annule sa propre reservation
+ [x] Member ne peut pas annuler la reservation d un autre
+ [x] Une reservation annulee peut etre refaite
+ [x] Admin peut creer et supprimer une reservation
+ [x] Admin refuse un statut de reservation invalide
+
+Session Planning (FitClubTests\Feature\SessionPlanning)
+ [x] Admin cree une seance
+ [x] Seance exige les champs obligatoires
+ [x] Valeurs limites capacite et duree
+ [x] Seance refuse un coach inexistant
+ [x] Admin cree un planning
+ [x] Valeurs limites heure de fin
+ [x] Planning exige salle et format horaire
+ [x] Admin modifie et supprime un planning
+ [x] Supprimer une seance supprime ses plannings
+ [x] Coach cree sa seance et son creneau
+ [x] Coach ne peut pas gerer la seance d un autre
+
+Specialty Management (FitClubTests\Feature\SpecialtyManagement)
+ [x] Admin cree une specialite
+ [x] Nom obligatoire
+ [x] Nom compose uniquement d espaces refuse
+ [x] Valeurs limites longueur du nom
+ [x] Description est optionnelle
+ [x] Admin modifie une specialite
+ [x] Modification exige toujours un nom
+ [x] Admin supprime une specialite
+
+User Role (FitClubTests\Unit\UserRole)
+ [x] Admin role helpers
+ [x] Coach role helpers
+ [x] Member role helpers
+ [x] Role inconnu n accorde aucun droit
+ [x] Mot de passe est hache a l affectation
+ [x] Mot de passe et remember token caches
+ [x] Champs fillable attendus
+

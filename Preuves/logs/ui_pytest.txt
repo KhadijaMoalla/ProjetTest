@@ -1,0 +1,23 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.1.1, pluggy-1.6.0
+rootdir: C:\laragon\www\fitclub-tests\Interface
+configfile: pytest.ini
+testpaths: tests
+plugins: html-4.2.0, metadata-3.1.1, xdist-3.8.0
+collected 21 items
+
+tests\test_001_login_page.py ...                                         [ 14%]
+tests\test_002_login.py .                                                [ 19%]
+tests\test_003_logout.py .                                               [ 23%]
+tests\test_004_login_invalide.py ..                                      [ 33%]
+tests\test_005_validation_html5.py .                                     [ 38%]
+tests\test_006_login_ddt.py .                                            [ 42%]
+tests\test_007_redirection.py .                                          [ 47%]
+tests\test_008_specialites_crud.py .                                     [ 52%]
+tests\test_009_specialites_limites.py .                                  [ 57%]
+tests\test_010_roles_adherent.py ......                                  [ 85%]
+tests\test_011_espace_coach.py ..                                        [ 95%]
+tests\test_012_reservations_adherent.py .                                [100%]
+
+- Generated html report: file:///C:/laragon/www/fitclub-tests/Preuves/rapport_interface.html -
+======================= 21 passed in 154.97s (0:02:34) ========================

@@ -1,0 +1,488 @@
+12/20/2026 08:59:52 PM: INFO: ****** Scénario : TC-UI-01 - éléments de la page de connexion ******
+12/20/2026 08:59:53 PM: INFO:   étape 1 : Ouvrir /login et vérifier le titre - 0.641 s
+12/20/2026 08:59:53 PM: INFO:   étape 2 : Vérifier la présence des champs e-mail, mot de passe et du bouton - 0.052 s
+12/20/2026 08:59:53 PM: INFO:   étape 3 : Vérifier que les champs sont obligatoires (attribut required) - 0.024 s
+12/20/2026 08:59:53 PM: INFO:   étape 4 : Vérifier la présence du lien vers l'inscription - 0.012 s
+12/20/2026 08:59:53 PM: INFO:   Durée des actions : 0.729 s | durée totale du scénario : 0.730 s
+12/20/2026 08:59:53 PM: INFO: ****** TEST PASSED : page de connexion conforme ******
+12/20/2026 08:59:56 PM: INFO: ****** Scénario : TC-UI-01b - le lien d'inscription ouvre /register ******
+12/20/2026 08:59:57 PM: INFO:   étape 1 : Ouvrir /login puis cliquer sur « Créer un compte adhérent » - 0.874 s
+12/20/2026 08:59:57 PM: INFO:   étape 2 : Vérifier la page d'inscription et ses champs - 0.094 s
+12/20/2026 08:59:57 PM: INFO:   Durée des actions : 0.967 s | durée totale du scénario : 0.968 s
+12/20/2026 08:59:57 PM: INFO: ****** TEST PASSED : formulaire d'inscription affiché ******
+12/20/2026 09:00:01 PM: INFO: ****** Scénario : TC-UI-01c - e-mail mal formé bloqué par HTML5 ******
+12/20/2026 09:00:01 PM: INFO:   étape 1 : Ouvrir /login et saisir un e-mail sans arobase - 0.730 s
+12/20/2026 09:00:01 PM: INFO:   étape 2 : Cliquer sur « Se connecter » : le navigateur doit bloquer l'envoi - 0.070 s
+12/20/2026 09:00:01 PM: INFO:   Durée des actions : 0.799 s | durée totale du scénario : 0.800 s
+12/20/2026 09:00:01 PM: INFO: ****** TEST PASSED : validation HTML5 de l'e-mail ******
+12/20/2026 09:00:05 PM: INFO: ****** Scénario : TC-UI-02 - connexion valide de l'administrateur ******
+12/20/2026 09:00:05 PM: INFO:   étape 1 : Ouvrir /login et saisir les identifiants administrateur - 0.653 s
+12/20/2026 09:00:06 PM: INFO:   étape 2 : Cliquer sur « Se connecter » et attendre le tableau de bord - 0.865 s
+12/20/2026 09:00:06 PM: INFO:   étape 3 : Vérifier le titre, le message d'accueil et le badge de rôle - 0.076 s
+12/20/2026 09:00:22 PM: INFO:   étape 4 : Vérifier que le menu admin est visible et que les statistiques s'affichent - 15.302 s
+12/20/2026 09:00:22 PM: INFO:   Durée des actions : 16.897 s | durée totale du scénario : 16.897 s
+12/20/2026 09:00:22 PM: INFO: ****** TEST PASSED : connexion admin et tableau de bord ******
+12/20/2026 09:00:25 PM: INFO: ****** Scénario : TC-UI-03 - déconnexion via la modale de confirmation ******
+12/20/2026 09:00:26 PM: INFO: Connexion demandée pour admin@fitclub.test
+12/20/2026 09:00:27 PM: INFO:   étape 1 : Se connecter avec le compte administrateur - 1.635 s
+12/20/2026 09:00:28 PM: INFO:   étape 2 : Ouvrir le menu utilisateur puis la modale de déconnexion - 1.176 s
+12/20/2026 09:00:28 PM: INFO:   étape 3 : Confirmer la déconnexion et attendre le retour sur l'accueil - 0.510 s
+12/20/2026 09:00:29 PM: INFO:   étape 4 : Vérifier que la session est bien effacée (accès protégé renvoyé vers /login) - 0.469 s
+12/20/2026 09:00:29 PM: INFO:   Durée des actions : 3.790 s | durée totale du scénario : 3.791 s
+12/20/2026 09:00:29 PM: INFO: ****** TEST PASSED : déconnexion et session effacée ******
+12/20/2026 09:00:32 PM: INFO: ****** Scénario : TC-UI-04 - connexion refusée (mauvais mot de passe) ******
+12/20/2026 09:00:33 PM: INFO:   étape 1 : Saisir un e-mail valide et un mot de passe incorrect, puis envoyer - 0.824 s
+12/20/2026 09:00:34 PM: INFO:   étape 2 : Attendre le message d'erreur sous le champ e-mail - 0.650 s
+12/20/2026 09:00:34 PM: INFO:   étape 3 : Vérifier le message et la conservation de l'e-mail saisi - 0.026 s
+12/20/2026 09:00:34 PM: INFO:   Durée des actions : 1.501 s | durée totale du scénario : 1.501 s
+12/20/2026 09:00:34 PM: INFO: ****** TEST PASSED : mauvais mot de passe refusé ******
+12/20/2026 09:00:37 PM: INFO: ****** Scénario : TC-UI-04b - connexion refusée (e-mail inconnu) ******
+12/20/2026 09:00:38 PM: INFO:   étape 1 : Saisir un e-mail inconnu et un mot de passe quelconque - 0.821 s
+12/20/2026 09:00:38 PM: INFO:   étape 2 : Vérifier le message générique et le maintien sur /login - 0.706 s
+12/20/2026 09:00:38 PM: INFO:   Durée des actions : 1.527 s | durée totale du scénario : 1.527 s
+12/20/2026 09:00:38 PM: INFO: ****** TEST PASSED : e-mail inconnu refusé ******
+12/20/2026 09:00:42 PM: INFO: ****** Scénario : TC-UI-05 - champs vides bloqués par la validation HTML5 ******
+12/20/2026 09:00:42 PM: INFO:   étape 1 : Ouvrir /login et laisser les champs vides - 0.658 s
+12/20/2026 09:00:42 PM: INFO:   étape 2 : Cliquer sur « Se connecter » sans remplir le formulaire - 0.064 s
+12/20/2026 09:00:42 PM: INFO:   étape 3 : Vérifier qu'aucune requête serveur n'a affiché d'erreur - 0.012 s
+12/20/2026 09:00:42 PM: INFO:   Durée des actions : 0.735 s | durée totale du scénario : 0.735 s
+12/20/2026 09:00:42 PM: INFO: ****** TEST PASSED : envoi vide bloqué par HTML5 ******
+12/20/2026 09:00:46 PM: INFO: ****** Scénario : TC-UI-06 - connexion pilotée par LoginData.xlsx ******
+12/20/2026 09:00:46 PM: INFO:   étape 1 : Ligne 2 : ouvrir une session vierge puis /login - 0.609 s
+12/20/2026 09:00:47 PM: INFO:   étape 2 : Ligne 2 : saisir « admin@fitclub.test » et envoyer le formulaire - 0.178 s
+12/20/2026 09:00:47 PM: INFO:   étape 3 : Ligne 2 : vérifier l'accès au profil « Espace administration » - 0.042 s
+12/20/2026 09:00:47 PM: INFO:     ligne 2 : admin@fitclub.test / attendu succes -> connecté=True => Pass
+12/20/2026 09:00:48 PM: INFO:   étape 4 : Ligne 3 : ouvrir une session vierge puis /login - 0.340 s
+12/20/2026 09:00:48 PM: INFO:   étape 5 : Ligne 3 : saisir « coach@fitclub.test » et envoyer le formulaire - 0.138 s
+12/20/2026 09:00:49 PM: INFO:   étape 6 : Ligne 3 : vérifier l'accès au profil « Espace coach » - 0.054 s
+12/20/2026 09:00:49 PM: INFO:     ligne 3 : coach@fitclub.test / attendu succes -> connecté=True => Pass
+12/20/2026 09:00:49 PM: INFO:   étape 7 : Ligne 4 : ouvrir une session vierge puis /login - 0.403 s
+12/20/2026 09:00:49 PM: INFO:   étape 8 : Ligne 4 : saisir « membre@fitclub.test » et envoyer le formulaire - 0.169 s
+12/20/2026 09:00:50 PM: INFO:   étape 9 : Ligne 4 : vérifier l'accès au profil « Espace adhérent » - 0.044 s
+12/20/2026 09:00:50 PM: INFO:     ligne 4 : membre@fitclub.test / attendu succes -> connecté=True => Pass
+12/20/2026 09:00:51 PM: INFO:   étape 10 : Ligne 5 : ouvrir une session vierge puis /login - 0.297 s
+12/20/2026 09:00:51 PM: INFO:   étape 11 : Ligne 5 : saisir « admin@fitclub.test » et envoyer le formulaire - 0.154 s
+12/20/2026 09:00:56 PM: INFO:   étape 12 : Ligne 5 : vérifier le refus et le message d'erreur inline - 0.023 s
+12/20/2026 09:00:56 PM: INFO:     ligne 5 : admin@fitclub.test / attendu echec -> connecté=False => Pass
+12/20/2026 09:00:56 PM: INFO:   étape 13 : Ligne 6 : ouvrir une session vierge puis /login - 0.286 s
+12/20/2026 09:00:57 PM: INFO:   étape 14 : Ligne 6 : saisir « inconnu@fitclub.test » et envoyer le formulaire - 0.768 s
+12/20/2026 09:01:02 PM: INFO:   étape 15 : Ligne 6 : vérifier le refus et le message d'erreur inline - 0.021 s
+12/20/2026 09:01:02 PM: INFO:     ligne 6 : inconnu@fitclub.test / attendu echec -> connecté=False => Pass
+12/20/2026 09:01:02 PM: INFO:   étape 16 : Vérifier que chaque ligne Excel est marquée « Pass » - 0.000 s
+12/20/2026 09:01:02 PM: INFO:   Durée des actions : 3.529 s | durée totale du scénario : 16.313 s
+12/20/2026 09:01:02 PM: INFO: ****** TEST PASSED : DDT connexion (toutes les lignes) ******
+12/20/2026 09:01:05 PM: INFO: ****** Scénario : TC-UI-07 - route protégée, connexion, retour sur la page demandée ******
+12/20/2026 09:01:06 PM: INFO:   étape 1 : Ouvrir /admin/specialties sans être connecté - 0.726 s
+12/20/2026 09:01:06 PM: INFO:   étape 2 : Attendre la redirection vers /login et le formulaire de connexion - 0.026 s
+12/20/2026 09:01:07 PM: INFO:   étape 3 : Saisir les identifiants administrateur et se connecter - 0.825 s
+12/20/2026 09:01:07 PM: INFO:   étape 4 : Vérifier le retour automatique sur /admin/specialties - 0.070 s
+12/20/2026 09:01:07 PM: INFO:   Durée des actions : 1.646 s | durée totale du scénario : 1.647 s
+12/20/2026 09:01:07 PM: INFO: ****** TEST PASSED : redirection puis retour sur la page demandée ******
+12/20/2026 09:01:10 PM: INFO: ****** Scénario : TC-UI-08 - CRUD d'une spécialité via l'interface ******
+12/20/2026 09:01:12 PM: INFO: Connexion demandée pour admin@fitclub.test
+12/20/2026 09:01:12 PM: INFO:   étape 1 : Se connecter en administrateur puis ouvrir « Spécialités » depuis le menu - 2.273 s
+12/20/2026 09:01:14 PM: INFO:   étape 2 : Créer la spécialité « QA-UI-Spec-26eb07 » et vérifier le flash et la ligne - 1.547 s
+12/20/2026 09:01:16 PM: INFO:   étape 3 : Modifier la spécialité en « QA-UI-Spec-Mod-26eb07 » et vérifier la mise à jour - 1.644 s
+12/20/2026 09:01:16 PM: INFO:   étape 4 : Supprimer la spécialité (confirmation JavaScript) et vérifier sa disparition - 0.754 s
+12/20/2026 09:01:16 PM: INFO:   Durée des actions : 6.218 s | durée totale du scénario : 6.218 s
+12/20/2026 09:01:16 PM: INFO: ****** TEST PASSED : CRUD spécialité via l'interface ******
+12/20/2026 09:01:19 PM: INFO: ****** Scénario : TC-UI-09 - valeurs limites du nom de spécialité ******
+12/20/2026 09:01:21 PM: INFO: Connexion demandée pour admin@fitclub.test
+12/20/2026 09:01:22 PM: INFO:   étape 1 : Se connecter en administrateur et ouvrir le formulaire de création - 2.405 s
+12/20/2026 09:01:22 PM: INFO:   étape 2 : Soumettre un nom fait uniquement d'espaces : erreur serveur attendue - 0.630 s
+12/20/2026 09:01:23 PM: INFO:   étape 3 : Soumettre un nom de 256 caractères : erreur de longueur maximale - 0.909 s
+12/20/2026 09:01:24 PM: INFO:   étape 4 : Soumettre un nom de 255 caractères : création acceptée (limite haute) - 0.843 s
+12/20/2026 09:01:25 PM: INFO:   étape 5 : Nettoyer : supprimer la spécialité créée à la limite - 0.713 s
+12/20/2026 09:01:25 PM: INFO:   Durée des actions : 5.501 s | durée totale du scénario : 5.502 s
+12/20/2026 09:01:25 PM: INFO: ****** TEST PASSED : valeurs limites 0 / 255 / 256 caractères ******
+12/20/2026 09:01:28 PM: INFO: ****** Scénario : TC-UI-10 - espace adhérent : menu et pages autorisées ******
+12/20/2026 09:01:29 PM: INFO: Connexion demandée pour membre@fitclub.test
+12/20/2026 09:01:30 PM: INFO:   étape 1 : Se connecter avec le compte adhérent de démonstration - 1.585 s
+12/20/2026 09:01:30 PM: INFO:   étape 2 : Vérifier le menu latéral : liens adhérent présents, liens admin absents - 0.081 s
+12/20/2026 09:01:30 PM: INFO:   étape 3 : Ouvrir « Mon abonnement » : formules et bouton « Choisir » visibles - 0.395 s
+12/20/2026 09:01:31 PM: INFO:   étape 4 : Ouvrir « Mon planning » : calendrier et réservations personnelles - 0.355 s
+12/20/2026 09:01:31 PM: INFO:   étape 5 : Ouvrir « Réserver une séance » : tableau des créneaux à venir - 0.327 s
+12/20/2026 09:01:31 PM: INFO:   Durée des actions : 2.742 s | durée totale du scénario : 2.743 s
+12/20/2026 09:01:31 PM: INFO: ****** TEST PASSED : espace adhérent conforme ******
+12/20/2026 09:01:34 PM: INFO: ****** Scénario : TC-UI-10b - adhérent sur /admin/specialties : accès refusé ******
+12/20/2026 09:01:36 PM: INFO: Connexion demandée pour membre@fitclub.test
+12/20/2026 09:01:36 PM: INFO:   étape 1 : Se connecter en tant qu'adhérent - 2.070 s
+12/20/2026 09:01:37 PM: INFO:   étape 2 : Ouvrir directement /admin/specialties - 0.455 s
+12/20/2026 09:01:37 PM: INFO:   Durée des actions : 2.525 s | durée totale du scénario : 2.526 s
+12/20/2026 09:01:37 PM: INFO: ****** TEST PASSED : 403 sur /admin/specialties pour un adhérent ******
+12/20/2026 09:01:40 PM: INFO: ****** Scénario : TC-UI-10b - adhérent sur /admin/members : accès refusé ******
+12/20/2026 09:01:41 PM: INFO: Connexion demandée pour membre@fitclub.test
+12/20/2026 09:01:41 PM: INFO:   étape 1 : Se connecter en tant qu'adhérent - 1.528 s
+12/20/2026 09:01:42 PM: INFO:   étape 2 : Ouvrir directement /admin/members - 0.333 s
+12/20/2026 09:01:42 PM: INFO:   Durée des actions : 1.861 s | durée totale du scénario : 1.861 s
+12/20/2026 09:01:42 PM: INFO: ****** TEST PASSED : 403 sur /admin/members pour un adhérent ******
+12/20/2026 09:01:45 PM: INFO: ****** Scénario : TC-UI-10b - adhérent sur /admin/sessions : accès refusé ******
+12/20/2026 09:01:46 PM: INFO: Connexion demandée pour membre@fitclub.test
+12/20/2026 09:01:47 PM: INFO:   étape 1 : Se connecter en tant qu'adhérent - 2.162 s
+12/20/2026 09:01:47 PM: INFO:   étape 2 : Ouvrir directement /admin/sessions - 0.294 s
+12/20/2026 09:01:47 PM: INFO:   Durée des actions : 2.455 s | durée totale du scénario : 2.456 s
+12/20/2026 09:01:47 PM: INFO: ****** TEST PASSED : 403 sur /admin/sessions pour un adhérent ******
+12/20/2026 09:01:51 PM: INFO: ****** Scénario : TC-UI-10b - adhérent sur /coach/planning : accès refusé ******
+12/20/2026 09:01:52 PM: INFO: Connexion demandée pour membre@fitclub.test
+12/20/2026 09:01:53 PM: INFO:   étape 1 : Se connecter en tant qu'adhérent - 1.779 s
+12/20/2026 09:01:53 PM: INFO:   étape 2 : Ouvrir directement /coach/planning - 0.401 s
+12/20/2026 09:01:53 PM: INFO:   Durée des actions : 2.180 s | durée totale du scénario : 2.181 s
+12/20/2026 09:01:53 PM: INFO: ****** TEST PASSED : 403 sur /coach/planning pour un adhérent ******
+12/20/2026 09:01:56 PM: INFO: ****** Scénario : TC-UI-10b - adhérent sur /coach/seances : accès refusé ******
+12/20/2026 09:01:57 PM: INFO: Connexion demandée pour membre@fitclub.test
+12/20/2026 09:01:58 PM: INFO:   étape 1 : Se connecter en tant qu'adhérent - 1.633 s
+12/20/2026 09:01:58 PM: INFO:   étape 2 : Ouvrir directement /coach/seances - 0.315 s
+12/20/2026 09:01:58 PM: INFO:   Durée des actions : 1.948 s | durée totale du scénario : 1.948 s
+12/20/2026 09:01:58 PM: INFO: ****** TEST PASSED : 403 sur /coach/seances pour un adhérent ******
+12/20/2026 09:02:02 PM: INFO: ****** Scénario : TC-UI-11 - espace coach : menu et planning ******
+12/20/2026 09:02:03 PM: INFO: Connexion demandée pour coach@fitclub.test
+12/20/2026 09:02:04 PM: INFO:   étape 1 : Se connecter avec le compte coach de démonstration - 1.655 s
+12/20/2026 09:02:04 PM: INFO:   étape 2 : Ouvrir « Mon planning » : calendrier et réservations du jour - 0.487 s
+12/20/2026 09:02:04 PM: INFO:   étape 3 : Tenter d'ouvrir une page d'administration : accès refusé (403) - 0.234 s
+12/20/2026 09:02:04 PM: INFO:   Durée des actions : 2.376 s | durée totale du scénario : 2.376 s
+12/20/2026 09:02:04 PM: INFO: ****** TEST PASSED : espace coach conforme ******
+12/20/2026 09:02:08 PM: INFO: ****** Scénario : TC-UI-11b - création et suppression d'une séance par le coach ******
+12/20/2026 09:02:12 PM: INFO: Connexion demandée pour coach@fitclub.test
+12/20/2026 09:02:13 PM: INFO:   étape 1 : Se connecter en coach puis ouvrir « Mes séances » - 5.427 s
+12/20/2026 09:02:14 PM: INFO:   étape 2 : Créer la séance « QA-UI-Seance-452bdd » (capacité 8, durée 45 minutes) - 1.195 s
+12/20/2026 09:02:14 PM: INFO:   étape 3 : Revenir sur « Mes séances » et vérifier la présence de la séance - 0.335 s
+12/20/2026 09:02:15 PM: INFO:   étape 4 : Supprimer la séance créée (confirmation JavaScript) et vérifier sa disparition - 0.613 s
+12/20/2026 09:02:15 PM: INFO:   Durée des actions : 7.569 s | durée totale du scénario : 7.570 s
+12/20/2026 09:02:15 PM: INFO: ****** TEST PASSED : séance créée puis supprimée par le coach ******
+12/20/2026 09:02:19 PM: INFO: ****** Scénario : TC-UI-12 - réserver puis annuler une séance ******
+12/20/2026 09:02:21 PM: INFO: Connexion demandée pour membre@fitclub.test
+12/20/2026 09:02:22 PM: INFO:   étape 1 : Se connecter en adhérent et ouvrir « Réserver une séance » - 2.286 s
+12/20/2026 09:02:22 PM: INFO:   étape 2 : Vérifier la ligne du créneau QA (salle, horaire, bouton Réserver) - 0.020 s
+12/20/2026 09:02:23 PM: INFO:   étape 3 : Cliquer sur « Réserver » et vérifier le message de confirmation - 0.566 s
+12/20/2026 09:02:23 PM: INFO:   étape 4 : Vérifier le badge « Réservé » et l'apparition dans « Mes réservations » - 0.060 s
+12/20/2026 09:02:23 PM: INFO:   étape 5 : Cliquer sur « Annuler » et accepter la confirmation JavaScript - 0.575 s
+12/20/2026 09:02:23 PM: INFO:   étape 6 : Vérifier que la place est libérée (bouton Réserver de retour) - 0.053 s
+12/20/2026 09:02:23 PM: INFO:   Durée des actions : 3.561 s | durée totale du scénario : 4.366 s
+12/20/2026 09:02:23 PM: INFO: ****** TEST PASSED : réservation puis annulation ******
+12/20/2026 09:41:09 PM: INFO: ****** Scénario : TC-UI-01 - éléments de la page de connexion ******
+12/20/2026 09:41:10 PM: INFO:   étape 1 : Ouvrir /login et vérifier le titre - 0.610 s
+12/20/2026 09:41:10 PM: INFO:   étape 2 : Vérifier la présence des champs e-mail, mot de passe et du bouton - 0.040 s
+12/20/2026 09:41:10 PM: INFO:   étape 3 : Vérifier que les champs sont obligatoires (attribut required) - 0.015 s
+12/20/2026 09:41:10 PM: INFO:   étape 4 : Vérifier la présence du lien vers l'inscription - 0.010 s
+12/20/2026 09:41:10 PM: INFO:   Durée des actions : 0.676 s | durée totale du scénario : 0.677 s
+12/20/2026 09:41:10 PM: INFO: ****** TEST PASSED : page de connexion conforme ******
+12/20/2026 09:41:14 PM: INFO: ****** Scénario : TC-UI-01b - le lien d'inscription ouvre /register ******
+12/20/2026 09:41:14 PM: INFO:   étape 1 : Ouvrir /login puis cliquer sur « Créer un compte adhérent » - 0.824 s
+12/20/2026 09:41:15 PM: INFO:   étape 2 : Vérifier la page d'inscription et ses champs - 0.100 s
+12/20/2026 09:41:15 PM: INFO:   Durée des actions : 0.923 s | durée totale du scénario : 0.924 s
+12/20/2026 09:41:15 PM: INFO: ****** TEST PASSED : formulaire d'inscription affiché ******
+12/20/2026 09:41:18 PM: INFO: ****** Scénario : TC-UI-01c - e-mail mal formé bloqué par HTML5 ******
+12/20/2026 09:41:18 PM: INFO:   étape 1 : Ouvrir /login et saisir un e-mail sans arobase - 0.638 s
+12/20/2026 09:41:18 PM: INFO:   étape 2 : Cliquer sur « Se connecter » : le navigateur doit bloquer l'envoi - 0.065 s
+12/20/2026 09:41:18 PM: INFO:   Durée des actions : 0.703 s | durée totale du scénario : 0.704 s
+12/20/2026 09:41:18 PM: INFO: ****** TEST PASSED : validation HTML5 de l'e-mail ******
+12/20/2026 09:41:22 PM: INFO: ****** Scénario : TC-UI-02 - connexion valide de l'administrateur ******
+12/20/2026 09:41:22 PM: INFO:   étape 1 : Ouvrir /login et saisir les identifiants administrateur - 0.667 s
+12/20/2026 09:41:23 PM: INFO:   étape 2 : Cliquer sur « Se connecter » et attendre le tableau de bord - 0.979 s
+12/20/2026 09:41:23 PM: INFO:   étape 3 : Vérifier le titre, le message d'accueil et le badge de rôle - 0.093 s
+12/20/2026 09:41:39 PM: INFO:   étape 4 : Vérifier que le menu admin est visible et que les statistiques s'affichent - 15.284 s
+12/20/2026 09:41:39 PM: INFO:   Durée des actions : 17.023 s | durée totale du scénario : 17.024 s
+12/20/2026 09:41:39 PM: INFO: ****** TEST PASSED : connexion admin et tableau de bord ******
+12/20/2026 09:41:43 PM: INFO: ****** Scénario : TC-UI-03 - déconnexion via la modale de confirmation ******
+12/20/2026 09:41:43 PM: INFO: Connexion demandée pour admin@fitclub.test
+12/20/2026 09:41:45 PM: INFO:   étape 1 : Se connecter avec le compte administrateur - 2.002 s
+12/20/2026 09:41:46 PM: INFO:   étape 2 : Ouvrir le menu utilisateur puis la modale de déconnexion - 1.162 s
+12/20/2026 09:41:46 PM: INFO:   étape 3 : Confirmer la déconnexion et attendre le retour sur l'accueil - 0.524 s
+12/20/2026 09:41:47 PM: INFO:   étape 4 : Vérifier que la session est bien effacée (accès protégé renvoyé vers /login) - 0.441 s
+12/20/2026 09:41:47 PM: INFO:   Durée des actions : 4.128 s | durée totale du scénario : 4.129 s
+12/20/2026 09:41:47 PM: INFO: ****** TEST PASSED : déconnexion et session effacée ******
+12/20/2026 09:41:50 PM: INFO: ****** Scénario : TC-UI-04 - connexion refusée (mauvais mot de passe) ******
+12/20/2026 09:41:51 PM: INFO:   étape 1 : Saisir un e-mail valide et un mot de passe incorrect, puis envoyer - 0.687 s
+12/20/2026 09:41:51 PM: INFO:   étape 2 : Attendre le message d'erreur sous le champ e-mail - 0.693 s
+12/20/2026 09:41:52 PM: INFO:   étape 3 : Vérifier le message et la conservation de l'e-mail saisi - 0.022 s
+12/20/2026 09:41:52 PM: INFO:   Durée des actions : 1.402 s | durée totale du scénario : 1.403 s
+12/20/2026 09:41:52 PM: INFO: ****** TEST PASSED : mauvais mot de passe refusé ******
+12/20/2026 09:41:55 PM: INFO: ****** Scénario : TC-UI-04b - connexion refusée (e-mail inconnu) ******
+12/20/2026 09:41:55 PM: INFO:   étape 1 : Saisir un e-mail inconnu et un mot de passe quelconque - 0.676 s
+12/20/2026 09:41:56 PM: INFO:   étape 2 : Vérifier le message générique et le maintien sur /login - 0.639 s
+12/20/2026 09:41:56 PM: INFO:   Durée des actions : 1.314 s | durée totale du scénario : 1.315 s
+12/20/2026 09:41:56 PM: INFO: ****** TEST PASSED : e-mail inconnu refusé ******
+12/20/2026 09:41:59 PM: INFO: ****** Scénario : TC-UI-05 - champs vides bloqués par la validation HTML5 ******
+12/20/2026 09:42:00 PM: INFO:   étape 1 : Ouvrir /login et laisser les champs vides - 0.564 s
+12/20/2026 09:42:00 PM: INFO:   étape 2 : Cliquer sur « Se connecter » sans remplir le formulaire - 0.067 s
+12/20/2026 09:42:00 PM: INFO:   étape 3 : Vérifier qu'aucune requête serveur n'a affiché d'erreur - 0.011 s
+12/20/2026 09:42:00 PM: INFO:   Durée des actions : 0.642 s | durée totale du scénario : 0.643 s
+12/20/2026 09:42:00 PM: INFO: ****** TEST PASSED : envoi vide bloqué par HTML5 ******
+12/20/2026 09:42:04 PM: INFO: ****** Scénario : TC-UI-06 - connexion pilotée par LoginData.xlsx ******
+12/20/2026 09:42:04 PM: INFO:   étape 1 : Ligne 2 : ouvrir une session vierge puis /login - 0.513 s
+12/20/2026 09:42:04 PM: INFO:   étape 2 : Ligne 2 : saisir « admin@fitclub.test » et envoyer le formulaire - 0.139 s
+12/20/2026 09:42:06 PM: INFO:   étape 3 : Ligne 2 : vérifier l'accès au profil « Espace administration » - 0.034 s
+12/20/2026 09:42:06 PM: INFO:     ligne 2 : admin@fitclub.test / attendu succes -> connecté=True => Pass
+12/20/2026 09:42:06 PM: INFO:   étape 4 : Ligne 3 : ouvrir une session vierge puis /login - 0.273 s
+12/20/2026 09:42:06 PM: INFO:   étape 5 : Ligne 3 : saisir « coach@fitclub.test » et envoyer le formulaire - 0.119 s
+12/20/2026 09:42:07 PM: INFO:   étape 6 : Ligne 3 : vérifier l'accès au profil « Espace coach » - 0.047 s
+12/20/2026 09:42:07 PM: INFO:     ligne 3 : coach@fitclub.test / attendu succes -> connecté=True => Pass
+12/20/2026 09:42:07 PM: INFO:   étape 7 : Ligne 4 : ouvrir une session vierge puis /login - 0.257 s
+12/20/2026 09:42:07 PM: INFO:   étape 8 : Ligne 4 : saisir « membre@fitclub.test » et envoyer le formulaire - 0.120 s
+12/20/2026 09:42:08 PM: INFO:   étape 9 : Ligne 4 : vérifier l'accès au profil « Espace adhérent » - 0.031 s
+12/20/2026 09:42:08 PM: INFO:     ligne 4 : membre@fitclub.test / attendu succes -> connecté=True => Pass
+12/20/2026 09:42:08 PM: INFO:   étape 10 : Ligne 5 : ouvrir une session vierge puis /login - 0.264 s
+12/20/2026 09:42:09 PM: INFO:   étape 11 : Ligne 5 : saisir « admin@fitclub.test » et envoyer le formulaire - 0.950 s
+12/20/2026 09:42:15 PM: INFO:   étape 12 : Ligne 5 : vérifier le refus et le message d'erreur inline - 0.020 s
+12/20/2026 09:42:15 PM: INFO:     ligne 5 : admin@fitclub.test / attendu echec -> connecté=False => Pass
+12/20/2026 09:42:15 PM: INFO:   étape 13 : Ligne 6 : ouvrir une session vierge puis /login - 0.237 s
+12/20/2026 09:42:15 PM: INFO:   étape 14 : Ligne 6 : saisir « inconnu@fitclub.test » et envoyer le formulaire - 0.123 s
+12/20/2026 09:42:20 PM: INFO:   étape 15 : Ligne 6 : vérifier le refus et le message d'erreur inline - 0.017 s
+12/20/2026 09:42:20 PM: INFO:     ligne 6 : inconnu@fitclub.test / attendu echec -> connecté=False => Pass
+12/20/2026 09:42:20 PM: INFO:   étape 16 : Vérifier que chaque ligne Excel est marquée « Pass » - 0.000 s
+12/20/2026 09:42:20 PM: INFO:   Durée des actions : 3.142 s | durée totale du scénario : 16.494 s
+12/20/2026 09:42:20 PM: INFO: ****** TEST PASSED : DDT connexion (toutes les lignes) ******
+12/20/2026 09:42:24 PM: INFO: ****** Scénario : TC-UI-07 - route protégée, connexion, retour sur la page demandée ******
+12/20/2026 09:42:25 PM: INFO:   étape 1 : Ouvrir /admin/specialties sans être connecté - 0.687 s
+12/20/2026 09:42:25 PM: INFO:   étape 2 : Attendre la redirection vers /login et le formulaire de connexion - 0.023 s
+12/20/2026 09:42:25 PM: INFO:   étape 3 : Saisir les identifiants administrateur et se connecter - 0.828 s
+12/20/2026 09:42:25 PM: INFO:   étape 4 : Vérifier le retour automatique sur /admin/specialties - 0.070 s
+12/20/2026 09:42:25 PM: INFO:   Durée des actions : 1.608 s | durée totale du scénario : 1.610 s
+12/20/2026 09:42:25 PM: INFO: ****** TEST PASSED : redirection puis retour sur la page demandée ******
+12/20/2026 09:42:29 PM: INFO: ****** Scénario : TC-UI-08 - CRUD d'une spécialité via l'interface ******
+12/20/2026 09:42:29 PM: INFO: Connexion demandée pour admin@fitclub.test
+12/20/2026 09:42:31 PM: INFO:   étape 1 : Se connecter en administrateur puis ouvrir « Spécialités » depuis le menu - 1.975 s
+12/20/2026 09:42:32 PM: INFO:   étape 2 : Créer la spécialité « QA-UI-Spec-f65f1d » et vérifier le flash et la ligne - 1.089 s
+12/20/2026 09:42:33 PM: INFO:   étape 3 : Modifier la spécialité en « QA-UI-Spec-Mod-f65f1d » et vérifier la mise à jour - 1.417 s
+12/20/2026 09:42:36 PM: INFO: ****** Scénario : TC-UI-09 - valeurs limites du nom de spécialité ******
+12/20/2026 09:42:37 PM: INFO: Connexion demandée pour admin@fitclub.test
+12/20/2026 09:42:39 PM: INFO:   étape 1 : Se connecter en administrateur et ouvrir le formulaire de création - 2.130 s
+12/20/2026 09:42:39 PM: INFO:   étape 2 : Soumettre un nom fait uniquement d'espaces : erreur serveur attendue - 0.663 s
+12/20/2026 09:42:40 PM: INFO:   étape 3 : Soumettre un nom de 256 caractères : erreur de longueur maximale - 0.792 s
+12/20/2026 09:42:41 PM: INFO:   étape 4 : Soumettre un nom de 255 caractères : création acceptée (limite haute) - 0.796 s
+12/20/2026 09:42:41 PM: INFO:   étape 5 : Nettoyer : supprimer la spécialité créée à la limite - 0.611 s
+12/20/2026 09:42:41 PM: INFO:   Durée des actions : 4.991 s | durée totale du scénario : 4.992 s
+12/20/2026 09:42:41 PM: INFO: ****** TEST PASSED : valeurs limites 0 / 255 / 256 caractères ******
+12/20/2026 09:42:45 PM: INFO: ****** Scénario : TC-UI-10 - espace adhérent : menu et pages autorisées ******
+12/20/2026 09:42:46 PM: INFO: Connexion demandée pour membre@fitclub.test
+12/20/2026 09:42:46 PM: INFO:   étape 1 : Se connecter avec le compte adhérent de démonstration - 1.554 s
+12/20/2026 09:42:46 PM: INFO:   étape 2 : Vérifier le menu latéral : liens adhérent présents, liens admin absents - 0.076 s
+12/20/2026 09:42:47 PM: INFO:   étape 3 : Ouvrir « Mon abonnement » : formules et bouton « Choisir » visibles - 0.368 s
+12/20/2026 09:42:47 PM: INFO:   étape 4 : Ouvrir « Mon planning » : calendrier et réservations personnelles - 0.338 s
+12/20/2026 09:42:47 PM: INFO:   étape 5 : Ouvrir « Réserver une séance » : tableau des créneaux à venir - 0.320 s
+12/20/2026 09:42:47 PM: INFO:   Durée des actions : 2.657 s | durée totale du scénario : 2.658 s
+12/20/2026 09:42:47 PM: INFO: ****** TEST PASSED : espace adhérent conforme ******
+12/20/2026 09:42:50 PM: INFO: ****** Scénario : TC-UI-10b - adhérent sur /admin/specialties : accès refusé ******
+12/20/2026 09:42:51 PM: INFO: Connexion demandée pour membre@fitclub.test
+12/20/2026 09:42:52 PM: INFO:   étape 1 : Se connecter en tant qu'adhérent - 1.435 s
+12/20/2026 09:42:52 PM: INFO:   étape 2 : Ouvrir directement /admin/specialties - 0.269 s
+12/20/2026 09:42:52 PM: INFO:   Durée des actions : 1.705 s | durée totale du scénario : 1.705 s
+12/20/2026 09:42:52 PM: INFO: ****** TEST PASSED : 403 sur /admin/specialties pour un adhérent ******
+12/20/2026 09:42:55 PM: INFO: ****** Scénario : TC-UI-10b - adhérent sur /admin/members : accès refusé ******
+12/20/2026 09:42:56 PM: INFO: Connexion demandée pour membre@fitclub.test
+12/20/2026 09:42:56 PM: INFO:   étape 1 : Se connecter en tant qu'adhérent - 1.402 s
+12/20/2026 09:42:57 PM: INFO:   étape 2 : Ouvrir directement /admin/members - 0.293 s
+12/20/2026 09:42:57 PM: INFO:   Durée des actions : 1.695 s | durée totale du scénario : 1.695 s
+12/20/2026 09:42:57 PM: INFO: ****** TEST PASSED : 403 sur /admin/members pour un adhérent ******
+12/20/2026 09:43:00 PM: INFO: ****** Scénario : TC-UI-10b - adhérent sur /admin/sessions : accès refusé ******
+12/20/2026 09:43:01 PM: INFO: Connexion demandée pour membre@fitclub.test
+12/20/2026 09:43:01 PM: INFO:   étape 1 : Se connecter en tant qu'adhérent - 1.369 s
+12/20/2026 09:43:01 PM: INFO:   étape 2 : Ouvrir directement /admin/sessions - 0.253 s
+12/20/2026 09:43:01 PM: INFO:   Durée des actions : 1.622 s | durée totale du scénario : 1.623 s
+12/20/2026 09:43:01 PM: INFO: ****** TEST PASSED : 403 sur /admin/sessions pour un adhérent ******
+12/20/2026 09:43:05 PM: INFO: ****** Scénario : TC-UI-10b - adhérent sur /coach/planning : accès refusé ******
+12/20/2026 09:43:05 PM: INFO: Connexion demandée pour membre@fitclub.test
+12/20/2026 09:43:06 PM: INFO:   étape 1 : Se connecter en tant qu'adhérent - 1.458 s
+12/20/2026 09:43:06 PM: INFO:   étape 2 : Ouvrir directement /coach/planning - 0.251 s
+12/20/2026 09:43:06 PM: INFO:   Durée des actions : 1.709 s | durée totale du scénario : 1.709 s
+12/20/2026 09:43:06 PM: INFO: ****** TEST PASSED : 403 sur /coach/planning pour un adhérent ******
+12/20/2026 09:43:10 PM: INFO: ****** Scénario : TC-UI-10b - adhérent sur /coach/seances : accès refusé ******
+12/20/2026 09:43:11 PM: INFO: Connexion demandée pour membre@fitclub.test
+12/20/2026 09:43:11 PM: INFO:   étape 1 : Se connecter en tant qu'adhérent - 1.441 s
+12/20/2026 09:43:12 PM: INFO:   étape 2 : Ouvrir directement /coach/seances - 0.276 s
+12/20/2026 09:43:12 PM: INFO:   Durée des actions : 1.717 s | durée totale du scénario : 1.717 s
+12/20/2026 09:43:12 PM: INFO: ****** TEST PASSED : 403 sur /coach/seances pour un adhérent ******
+12/20/2026 09:43:15 PM: INFO: ****** Scénario : TC-UI-11 - espace coach : menu et planning ******
+12/20/2026 09:43:15 PM: INFO: Connexion demandée pour coach@fitclub.test
+12/20/2026 09:43:17 PM: INFO:   étape 1 : Se connecter avec le compte coach de démonstration - 2.038 s
+12/20/2026 09:43:17 PM: INFO:   étape 2 : Ouvrir « Mon planning » : calendrier et réservations du jour - 0.358 s
+12/20/2026 09:43:17 PM: INFO:   étape 3 : Tenter d'ouvrir une page d'administration : accès refusé (403) - 0.199 s
+12/20/2026 09:43:17 PM: INFO:   Durée des actions : 2.595 s | durée totale du scénario : 2.596 s
+12/20/2026 09:43:17 PM: INFO: ****** TEST PASSED : espace coach conforme ******
+12/20/2026 09:43:20 PM: INFO: ****** Scénario : TC-UI-11b - création et suppression d'une séance par le coach ******
+12/20/2026 09:43:21 PM: INFO: Connexion demandée pour coach@fitclub.test
+12/20/2026 09:43:22 PM: INFO:   étape 1 : Se connecter en coach puis ouvrir « Mes séances » - 1.891 s
+12/20/2026 09:43:23 PM: INFO:   étape 2 : Créer la séance « QA-UI-Seance-6e6d7c » (capacité 8, durée 45 minutes) - 1.275 s
+12/20/2026 09:43:24 PM: INFO:   étape 3 : Revenir sur « Mes séances » et vérifier la présence de la séance - 0.311 s
+12/20/2026 09:43:24 PM: INFO:   étape 4 : Supprimer la séance créée (confirmation JavaScript) et vérifier sa disparition - 0.550 s
+12/20/2026 09:43:24 PM: INFO:   Durée des actions : 4.027 s | durée totale du scénario : 4.028 s
+12/20/2026 09:43:24 PM: INFO: ****** TEST PASSED : séance créée puis supprimée par le coach ******
+12/20/2026 09:43:28 PM: INFO: ****** Scénario : TC-UI-12 - réserver puis annuler une séance ******
+12/20/2026 09:43:30 PM: INFO: Connexion demandée pour membre@fitclub.test
+12/20/2026 09:43:31 PM: INFO:   étape 1 : Se connecter en adhérent et ouvrir « Réserver une séance » - 1.914 s
+12/20/2026 09:43:31 PM: INFO:   étape 2 : Vérifier la ligne du créneau QA (salle, horaire, bouton Réserver) - 0.019 s
+12/20/2026 09:43:31 PM: INFO:   étape 3 : Cliquer sur « Réserver » et vérifier le message de confirmation - 0.488 s
+12/20/2026 09:43:31 PM: INFO:   étape 4 : Vérifier le badge « Réservé » et l'apparition dans « Mes réservations » - 0.051 s
+12/20/2026 09:43:32 PM: INFO:   étape 5 : Cliquer sur « Annuler » et accepter la confirmation JavaScript - 0.523 s
+12/20/2026 09:43:32 PM: INFO:   étape 6 : Vérifier que la place est libérée (bouton Réserver de retour) - 0.049 s
+12/20/2026 09:43:32 PM: INFO:   Durée des actions : 3.045 s | durée totale du scénario : 3.865 s
+12/20/2026 09:43:32 PM: INFO: ****** TEST PASSED : réservation puis annulation ******
+12/20/2026 10:00:50 PM: INFO: ****** Scénario : TC-UI-08 - CRUD d'une spécialité via l'interface ******
+12/20/2026 10:00:55 PM: INFO: Connexion demandée pour admin@fitclub.test
+12/20/2026 10:00:57 PM: INFO:   étape 1 : Se connecter en administrateur puis ouvrir « Spécialités » depuis le menu - 6.896 s
+12/20/2026 10:01:00 PM: INFO:   étape 2 : Créer la spécialité « QA-UI-Spec-d8c3ce » et vérifier le flash et la ligne - 3.781 s
+12/20/2026 10:01:04 PM: INFO:   étape 3 : Modifier la spécialité en « QA-UI-Spec-Mod-d8c3ce » et vérifier la mise à jour - 3.651 s
+12/20/2026 10:01:06 PM: INFO:   étape 4 : Supprimer la spécialité (confirmation JavaScript) et vérifier sa disparition - 2.137 s
+12/20/2026 10:01:06 PM: INFO:   Durée des actions : 16.465 s | durée totale du scénario : 16.468 s
+12/20/2026 10:01:06 PM: INFO: ****** TEST PASSED : CRUD spécialité via l'interface ******
+12/20/2026 10:04:43 PM: INFO: ****** Scénario : TC-UI-01 - éléments de la page de connexion ******
+12/20/2026 10:04:45 PM: INFO:   étape 1 : Ouvrir /login et vérifier le titre - 1.351 s
+12/20/2026 10:04:45 PM: INFO:   étape 2 : Vérifier la présence des champs e-mail, mot de passe et du bouton - 0.141 s
+12/20/2026 10:04:45 PM: INFO:   étape 3 : Vérifier que les champs sont obligatoires (attribut required) - 0.061 s
+12/20/2026 10:04:45 PM: INFO:   étape 4 : Vérifier la présence du lien vers l'inscription - 0.040 s
+12/20/2026 10:04:45 PM: INFO:   Durée des actions : 1.594 s | durée totale du scénario : 1.597 s
+12/20/2026 10:04:45 PM: INFO: ****** TEST PASSED : page de connexion conforme ******
+12/20/2026 10:04:49 PM: INFO: ****** Scénario : TC-UI-01b - le lien d'inscription ouvre /register ******
+12/20/2026 10:04:51 PM: INFO:   étape 1 : Ouvrir /login puis cliquer sur « Créer un compte adhérent » - 2.179 s
+12/20/2026 10:04:51 PM: INFO:   étape 2 : Vérifier la page d'inscription et ses champs - 0.289 s
+12/20/2026 10:04:51 PM: INFO:   Durée des actions : 2.468 s | durée totale du scénario : 2.469 s
+12/20/2026 10:04:51 PM: INFO: ****** TEST PASSED : formulaire d'inscription affiché ******
+12/20/2026 10:04:55 PM: INFO: ****** Scénario : TC-UI-01c - e-mail mal formé bloqué par HTML5 ******
+12/20/2026 10:04:57 PM: INFO:   étape 1 : Ouvrir /login et saisir un e-mail sans arobase - 2.012 s
+12/20/2026 10:04:57 PM: INFO:   étape 2 : Cliquer sur « Se connecter » : le navigateur doit bloquer l'envoi - 0.233 s
+12/20/2026 10:04:57 PM: INFO:   Durée des actions : 2.246 s | durée totale du scénario : 2.247 s
+12/20/2026 10:04:57 PM: INFO: ****** TEST PASSED : validation HTML5 de l'e-mail ******
+12/20/2026 10:05:01 PM: INFO: ****** Scénario : TC-UI-02 - connexion valide de l'administrateur ******
+12/20/2026 10:05:03 PM: INFO:   étape 1 : Ouvrir /login et saisir les identifiants administrateur - 1.458 s
+12/20/2026 10:05:07 PM: INFO:   étape 2 : Cliquer sur « Se connecter » et attendre le tableau de bord - 3.756 s
+12/20/2026 10:05:07 PM: INFO:   étape 3 : Vérifier le titre, le message d'accueil et le badge de rôle - 0.228 s
+12/20/2026 10:05:23 PM: INFO:   étape 4 : Vérifier que le menu admin est visible et que les statistiques s'affichent - 16.094 s
+12/20/2026 10:05:23 PM: INFO:   Durée des actions : 21.535 s | durée totale du scénario : 21.537 s
+12/20/2026 10:05:23 PM: INFO: ****** TEST PASSED : connexion admin et tableau de bord ******
+12/20/2026 10:05:27 PM: INFO: ****** Scénario : TC-UI-03 - déconnexion via la modale de confirmation ******
+12/20/2026 10:05:29 PM: INFO: Connexion demandée pour admin@fitclub.test
+12/20/2026 10:05:32 PM: INFO:   étape 1 : Se connecter avec le compte administrateur - 4.723 s
+12/20/2026 10:05:33 PM: INFO:   étape 2 : Ouvrir le menu utilisateur puis la modale de déconnexion - 1.459 s
+12/20/2026 10:05:35 PM: INFO:   étape 3 : Confirmer la déconnexion et attendre le retour sur l'accueil - 1.748 s
+12/20/2026 10:05:37 PM: INFO:   étape 4 : Vérifier que la session est bien effacée (accès protégé renvoyé vers /login) - 1.671 s
+12/20/2026 10:05:37 PM: INFO:   Durée des actions : 9.602 s | durée totale du scénario : 9.604 s
+12/20/2026 10:05:37 PM: INFO: ****** TEST PASSED : déconnexion et session effacée ******
+12/20/2026 10:05:41 PM: INFO: ****** Scénario : TC-UI-04 - connexion refusée (mauvais mot de passe) ******
+12/20/2026 10:05:45 PM: INFO:   étape 1 : Saisir un e-mail valide et un mot de passe incorrect, puis envoyer - 4.656 s
+12/20/2026 10:05:45 PM: INFO:   étape 2 : Attendre le message d'erreur sous le champ e-mail - 0.074 s
+12/20/2026 10:05:46 PM: INFO:   étape 3 : Vérifier le message et la conservation de l'e-mail saisi - 0.078 s
+12/20/2026 10:05:46 PM: INFO:   Durée des actions : 4.807 s | durée totale du scénario : 4.810 s
+12/20/2026 10:05:46 PM: INFO: ****** TEST PASSED : mauvais mot de passe refusé ******
+12/20/2026 10:05:50 PM: INFO: ****** Scénario : TC-UI-04b - connexion refusée (e-mail inconnu) ******
+12/20/2026 10:05:51 PM: INFO:   étape 1 : Saisir un e-mail inconnu et un mot de passe quelconque - 1.514 s
+12/20/2026 10:05:53 PM: INFO:   étape 2 : Vérifier le message générique et le maintien sur /login - 1.832 s
+12/20/2026 10:05:53 PM: INFO:   Durée des actions : 3.346 s | durée totale du scénario : 3.348 s
+12/20/2026 10:05:53 PM: INFO: ****** TEST PASSED : e-mail inconnu refusé ******
+12/20/2026 10:05:58 PM: INFO: ****** Scénario : TC-UI-05 - champs vides bloqués par la validation HTML5 ******
+12/20/2026 10:05:59 PM: INFO:   étape 1 : Ouvrir /login et laisser les champs vides - 1.499 s
+12/20/2026 10:05:59 PM: INFO:   étape 2 : Cliquer sur « Se connecter » sans remplir le formulaire - 0.146 s
+12/20/2026 10:05:59 PM: INFO:   étape 3 : Vérifier qu'aucune requête serveur n'a affiché d'erreur - 0.023 s
+12/20/2026 10:05:59 PM: INFO:   Durée des actions : 1.668 s | durée totale du scénario : 1.670 s
+12/20/2026 10:05:59 PM: INFO: ****** TEST PASSED : envoi vide bloqué par HTML5 ******
+12/20/2026 10:06:04 PM: INFO: ****** Scénario : TC-UI-06 - connexion pilotée par LoginData.xlsx ******
+12/20/2026 10:06:05 PM: INFO:   étape 1 : Ligne 2 : ouvrir une session vierge puis /login - 1.483 s
+12/20/2026 10:06:10 PM: INFO:   étape 2 : Ligne 2 : saisir « admin@fitclub.test » et envoyer le formulaire - 4.413 s
+12/20/2026 10:06:11 PM: INFO:   étape 3 : Ligne 2 : vérifier l'accès au profil « Espace administration » - 0.699 s
+12/20/2026 10:06:11 PM: INFO:     ligne 2 : admin@fitclub.test / attendu succes -> connecté=True => Pass
+12/20/2026 10:06:12 PM: INFO:   étape 4 : Ligne 3 : ouvrir une session vierge puis /login - 1.194 s
+12/20/2026 10:06:16 PM: INFO:   étape 5 : Ligne 3 : saisir « coach@fitclub.test » et envoyer le formulaire - 3.717 s
+12/20/2026 10:06:16 PM: INFO:   étape 6 : Ligne 3 : vérifier l'accès au profil « Espace coach » - 0.118 s
+12/20/2026 10:06:16 PM: INFO:     ligne 3 : coach@fitclub.test / attendu succes -> connecté=True => Pass
+12/20/2026 10:06:17 PM: INFO:   étape 7 : Ligne 4 : ouvrir une session vierge puis /login - 1.130 s
+12/20/2026 10:06:21 PM: INFO:   étape 8 : Ligne 4 : saisir « membre@fitclub.test » et envoyer le formulaire - 3.775 s
+12/20/2026 10:06:21 PM: INFO:   étape 9 : Ligne 4 : vérifier l'accès au profil « Espace adhérent » - 0.114 s
+12/20/2026 10:06:21 PM: INFO:     ligne 4 : membre@fitclub.test / attendu succes -> connecté=True => Pass
+12/20/2026 10:06:22 PM: INFO:   étape 10 : Ligne 5 : ouvrir une session vierge puis /login - 1.099 s
+12/20/2026 10:06:26 PM: INFO:   étape 11 : Ligne 5 : saisir « admin@fitclub.test » et envoyer le formulaire - 3.517 s
+12/20/2026 10:06:31 PM: INFO:   étape 12 : Ligne 5 : vérifier le refus et le message d'erreur inline - 0.073 s
+12/20/2026 10:06:31 PM: INFO:     ligne 5 : admin@fitclub.test / attendu echec -> connecté=False => Pass
+12/20/2026 10:06:32 PM: INFO:   étape 13 : Ligne 6 : ouvrir une session vierge puis /login - 1.037 s
+12/20/2026 10:06:35 PM: INFO:   étape 14 : Ligne 6 : saisir « inconnu@fitclub.test » et envoyer le formulaire - 2.694 s
+12/20/2026 10:06:40 PM: INFO:   étape 15 : Ligne 6 : vérifier le refus et le message d'erreur inline - 0.099 s
+12/20/2026 10:06:40 PM: INFO:     ligne 6 : inconnu@fitclub.test / attendu echec -> connecté=False => Pass
+12/20/2026 10:06:40 PM: INFO:   étape 16 : Vérifier que chaque ligne Excel est marquée « Pass » - 0.000 s
+12/20/2026 10:06:40 PM: INFO:   Durée des actions : 25.163 s | durée totale du scénario : 36.290 s
+12/20/2026 10:06:40 PM: INFO: ****** TEST PASSED : DDT connexion (toutes les lignes) ******
+12/20/2026 10:06:46 PM: INFO: ****** Scénario : TC-UI-07 - route protégée, connexion, retour sur la page demandée ******
+12/20/2026 10:06:48 PM: INFO:   étape 1 : Ouvrir /admin/specialties sans être connecté - 2.379 s
+12/20/2026 10:06:48 PM: INFO:   étape 2 : Attendre la redirection vers /login et le formulaire de connexion - 0.062 s
+12/20/2026 10:06:52 PM: INFO:   étape 3 : Saisir les identifiants administrateur et se connecter - 4.265 s
+12/20/2026 10:06:53 PM: INFO:   étape 4 : Vérifier le retour automatique sur /admin/specialties - 0.168 s
+12/20/2026 10:06:53 PM: INFO:   Durée des actions : 6.874 s | durée totale du scénario : 6.877 s
+12/20/2026 10:06:53 PM: INFO: ****** TEST PASSED : redirection puis retour sur la page demandée ******
+12/20/2026 10:06:57 PM: INFO: ****** Scénario : TC-UI-08 - CRUD d'une spécialité via l'interface ******
+12/20/2026 10:07:02 PM: INFO: Connexion demandée pour admin@fitclub.test
+12/20/2026 10:07:04 PM: INFO:   étape 1 : Se connecter en administrateur puis ouvrir « Spécialités » depuis le menu - 7.716 s
+12/20/2026 10:07:09 PM: INFO:   étape 2 : Créer la spécialité « QA-UI-Spec-b663ad » et vérifier le flash et la ligne - 4.712 s
+12/20/2026 10:07:14 PM: INFO:   étape 3 : Modifier la spécialité en « QA-UI-Spec-Mod-b663ad » et vérifier la mise à jour - 5.183 s
+12/20/2026 10:07:17 PM: INFO:   étape 4 : Supprimer la spécialité (confirmation JavaScript) et vérifier sa disparition - 2.613 s
+12/20/2026 10:07:17 PM: INFO:   Durée des actions : 20.224 s | durée totale du scénario : 20.226 s
+12/20/2026 10:07:17 PM: INFO: ****** TEST PASSED : CRUD spécialité via l'interface ******
+12/20/2026 10:07:21 PM: INFO: ****** Scénario : TC-UI-09 - valeurs limites du nom de spécialité ******
+12/20/2026 10:07:26 PM: INFO: Connexion demandée pour admin@fitclub.test
+12/20/2026 10:07:30 PM: INFO:   étape 1 : Se connecter en administrateur et ouvrir le formulaire de création - 9.217 s
+12/20/2026 10:07:33 PM: INFO:   étape 2 : Soumettre un nom fait uniquement d'espaces : erreur serveur attendue - 2.711 s
+12/20/2026 10:07:36 PM: INFO:   étape 3 : Soumettre un nom de 256 caractères : erreur de longueur maximale - 3.011 s
+12/20/2026 10:07:39 PM: INFO:   étape 4 : Soumettre un nom de 255 caractères : création acceptée (limite haute) - 3.252 s
+12/20/2026 10:07:42 PM: INFO:   étape 5 : Nettoyer : supprimer la spécialité créée à la limite - 2.852 s
+12/20/2026 10:07:42 PM: INFO:   Durée des actions : 21.042 s | durée totale du scénario : 21.045 s
+12/20/2026 10:07:42 PM: INFO: ****** TEST PASSED : valeurs limites 0 / 255 / 256 caractères ******
+12/20/2026 10:07:46 PM: INFO: ****** Scénario : TC-UI-10 - espace adhérent : menu et pages autorisées ******
+12/20/2026 10:07:52 PM: INFO: Connexion demandée pour membre@fitclub.test
+12/20/2026 10:07:52 PM: INFO:   étape 1 : Se connecter avec le compte adhérent de démonstration - 5.629 s
+12/20/2026 10:07:52 PM: INFO:   étape 2 : Vérifier le menu latéral : liens adhérent présents, liens admin absents - 0.214 s
+12/20/2026 10:07:54 PM: INFO:   étape 3 : Ouvrir « Mon abonnement » : formules et bouton « Choisir » visibles - 1.721 s
+12/20/2026 10:07:56 PM: INFO:   étape 4 : Ouvrir « Mon planning » : calendrier et réservations personnelles - 1.662 s
+12/20/2026 10:07:57 PM: INFO:   étape 5 : Ouvrir « Réserver une séance » : tableau des créneaux à venir - 1.606 s
+12/20/2026 10:07:57 PM: INFO:   Durée des actions : 10.831 s | durée totale du scénario : 10.834 s
+12/20/2026 10:07:57 PM: INFO: ****** TEST PASSED : espace adhérent conforme ******
+12/20/2026 10:08:01 PM: INFO: ****** Scénario : TC-UI-10b - adhérent sur /admin/specialties : accès refusé ******
+12/20/2026 10:08:06 PM: INFO: Connexion demandée pour membre@fitclub.test
+12/20/2026 10:08:07 PM: INFO:   étape 1 : Se connecter en tant qu'adhérent - 5.128 s
+12/20/2026 10:08:08 PM: INFO:   étape 2 : Ouvrir directement /admin/specialties - 1.217 s
+12/20/2026 10:08:08 PM: INFO:   Durée des actions : 6.346 s | durée totale du scénario : 6.347 s
+12/20/2026 10:08:08 PM: INFO: ****** TEST PASSED : 403 sur /admin/specialties pour un adhérent ******
+12/20/2026 10:08:12 PM: INFO: ****** Scénario : TC-UI-10b - adhérent sur /admin/members : accès refusé ******
+12/20/2026 10:08:17 PM: INFO: Connexion demandée pour membre@fitclub.test
+12/20/2026 10:08:17 PM: INFO:   étape 1 : Se connecter en tant qu'adhérent - 5.515 s
+12/20/2026 10:08:18 PM: INFO:   étape 2 : Ouvrir directement /admin/members - 1.190 s
+12/20/2026 10:08:18 PM: INFO:   Durée des actions : 6.705 s | durée totale du scénario : 6.706 s
+12/20/2026 10:08:18 PM: INFO: ****** TEST PASSED : 403 sur /admin/members pour un adhérent ******
+12/20/2026 10:08:22 PM: INFO: ****** Scénario : TC-UI-10b - adhérent sur /admin/sessions : accès refusé ******
+12/20/2026 10:08:28 PM: INFO: Connexion demandée pour membre@fitclub.test
+12/20/2026 10:08:28 PM: INFO:   étape 1 : Se connecter en tant qu'adhérent - 5.487 s
+12/20/2026 10:08:29 PM: INFO:   étape 2 : Ouvrir directement /admin/sessions - 1.158 s
+12/20/2026 10:08:29 PM: INFO:   Durée des actions : 6.646 s | durée totale du scénario : 6.647 s
+12/20/2026 10:08:29 PM: INFO: ****** TEST PASSED : 403 sur /admin/sessions pour un adhérent ******
+12/20/2026 10:08:33 PM: INFO: ****** Scénario : TC-UI-10b - adhérent sur /coach/planning : accès refusé ******
+12/20/2026 10:08:39 PM: INFO: Connexion demandée pour membre@fitclub.test
+12/20/2026 10:08:39 PM: INFO:   étape 1 : Se connecter en tant qu'adhérent - 5.993 s
+12/20/2026 10:08:41 PM: INFO:   étape 2 : Ouvrir directement /coach/planning - 1.194 s
+12/20/2026 10:08:41 PM: INFO:   Durée des actions : 7.187 s | durée totale du scénario : 7.189 s
+12/20/2026 10:08:41 PM: INFO: ****** TEST PASSED : 403 sur /coach/planning pour un adhérent ******
+12/20/2026 10:08:45 PM: INFO: ****** Scénario : TC-UI-10b - adhérent sur /coach/seances : accès refusé ******
+12/20/2026 10:08:50 PM: INFO: Connexion demandée pour membre@fitclub.test
+12/20/2026 10:08:51 PM: INFO:   étape 1 : Se connecter en tant qu'adhérent - 6.033 s
+12/20/2026 10:08:52 PM: INFO:   étape 2 : Ouvrir directement /coach/seances - 1.350 s
+12/20/2026 10:08:52 PM: INFO:   Durée des actions : 7.382 s | durée totale du scénario : 7.384 s
+12/20/2026 10:08:52 PM: INFO: ****** TEST PASSED : 403 sur /coach/seances pour un adhérent ******
+12/20/2026 10:08:57 PM: INFO: ****** Scénario : TC-UI-11 - espace coach : menu et planning ******
+12/20/2026 10:09:04 PM: INFO: Connexion demandée pour coach@fitclub.test
+12/20/2026 10:09:05 PM: INFO:   étape 1 : Se connecter avec le compte coach de démonstration - 8.171 s
+12/20/2026 10:09:07 PM: INFO:   étape 2 : Ouvrir « Mon planning » : calendrier et réservations du jour - 1.796 s
+12/20/2026 10:09:08 PM: INFO:   étape 3 : Tenter d'ouvrir une page d'administration : accès refusé (403) - 1.230 s
+12/20/2026 10:09:08 PM: INFO:   Durée des actions : 11.197 s | durée totale du scénario : 11.200 s
+12/20/2026 10:09:08 PM: INFO: ****** TEST PASSED : espace coach conforme ******
+12/20/2026 10:09:12 PM: INFO: ****** Scénario : TC-UI-11b - création et suppression d'une séance par le coach ******
+12/20/2026 10:09:17 PM: INFO: Connexion demandée pour coach@fitclub.test
+12/20/2026 10:09:19 PM: INFO:   étape 1 : Se connecter en coach puis ouvrir « Mes séances » - 7.237 s
+12/20/2026 10:09:25 PM: INFO:   étape 2 : Créer la séance « QA-UI-Seance-5667c3 » (capacité 8, durée 45 minutes) - 5.430 s
+12/20/2026 10:09:26 PM: INFO:   étape 3 : Revenir sur « Mes séances » et vérifier la présence de la séance - 1.594 s
+12/20/2026 10:09:29 PM: INFO:   étape 4 : Supprimer la séance créée (confirmation JavaScript) et vérifier sa disparition - 3.065 s
+12/20/2026 10:09:29 PM: INFO:   Durée des actions : 17.325 s | durée totale du scénario : 17.328 s
+12/20/2026 10:09:29 PM: INFO: ****** TEST PASSED : séance créée puis supprimée par le coach ******
+12/20/2026 10:09:36 PM: INFO: ****** Scénario : TC-UI-12 - réserver puis annuler une séance ******
+12/20/2026 10:09:45 PM: INFO: Connexion demandée pour membre@fitclub.test
+12/20/2026 10:09:47 PM: INFO:   étape 1 : Se connecter en adhérent et ouvrir « Réserver une séance » - 7.259 s
+12/20/2026 10:09:47 PM: INFO:   étape 2 : Vérifier la ligne du créneau QA (salle, horaire, bouton Réserver) - 0.108 s
+12/20/2026 10:09:49 PM: INFO:   étape 3 : Cliquer sur « Réserver » et vérifier le message de confirmation - 2.565 s
+12/20/2026 10:09:49 PM: INFO:   étape 4 : Vérifier le badge « Réservé » et l'apparition dans « Mes réservations » - 0.276 s
+12/20/2026 10:09:52 PM: INFO:   étape 5 : Cliquer sur « Annuler » et accepter la confirmation JavaScript - 2.561 s
+12/20/2026 10:09:52 PM: INFO:   étape 6 : Vérifier que la place est libérée (bouton Réserver de retour) - 0.287 s
+12/20/2026 10:09:52 PM: INFO:   Durée des actions : 13.055 s | durée totale du scénario : 16.367 s
+12/20/2026 10:09:52 PM: INFO: ****** TEST PASSED : réservation puis annulation ******
